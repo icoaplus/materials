@@ -243,6 +243,65 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .concern-pending { font-size:.8em; color:var(--muted); flex:0 0 4em; }
 #contact-email { overflow-wrap:anywhere; }
 </style>
+<script id="icoa-analytics">
+(function(){
+  'use strict';
+  const id='G-7L62NP9ST4', key='icoaplus.analytics.preference.v1';
+  const hosted=location.protocol==='https:' && location.hostname==='icoaplus.github.io';
+  let preference='allow', loaded=false;
+  try { preference=localStorage.getItem(key)||'allow'; } catch(e) {}
+  window['ga-disable-'+id]=true;
+  function start(){
+    if(!hosted || preference!=='allow' || loaded) return;
+    loaded=true; window['ga-disable-'+id]=false;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    gtag('js',new Date());
+    gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:true,page_location:location.origin+location.pathname});
+    const tag=document.createElement('script');tag.async=true;
+    tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.appendChild(tag);
+  }
+  function refresh(){
+    const status=document.getElementById('icoa-analytics-status');
+    if(status) status.textContent=(!hosted?'ローカル確認：計測なし':preference==='allow'?'通常利用（計測あり）':preference==='test'?'動作確認モード（計測なし）':preference==='deny'?'計測しない':'通常利用（計測あり）');
+  }
+  function setPreference(value){
+    preference=value;
+    try {localStorage.setItem(key,value);} catch(e){}
+    window['ga-disable-'+id]=value!=='allow'||!hosted;
+    if(value==='allow') start();
+    refresh();
+  }
+  start();
+  document.addEventListener('DOMContentLoaded',function(){
+    refresh();
+    document.querySelectorAll('[data-icoa-analytics-choice]').forEach(function(button){
+      button.addEventListener('click',function(){setPreference(button.dataset.icoaAnalyticsChoice);});
+    });
+    function trackMaterial(event){
+      if(!hosted||preference!=='allow'||!loaded||typeof window.gtag!=='function') return;
+      if(event.type==='auxclick'&&event.button!==1) return;
+      const link=event.target.closest&&event.target.closest('.mat a.go[href]');
+      if(!link) return;
+      const url=new URL(link.href,location.href);
+      if(url.origin!==location.origin) return;
+      const material=url.pathname.split('/').filter(Boolean)[0];
+      if(!material||!/^[a-zA-Z0-9_.-]+$/.test(material)) return;
+      window.gtag('event','material_click',{material_id:material,transport_type:'beacon'});
+    }
+    document.addEventListener('click',trackMaterial,true);
+    document.addEventListener('auxclick',trackMaterial,true);
+  });
+  window.addEventListener('storage',function(e){if(e.key===key||e.key===null){try{preference=localStorage.getItem(key)||'allow';}catch(err){preference='allow';}window['ga-disable-'+id]=preference!=='allow'||!hosted;start();refresh();}});
+})();
+</script>
+<style id="icoa-analytics-style">
+#icoa-analytics-settings{font-size:12px;color:var(--muted);line-height:1.65;margin:8px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+#icoa-analytics-settings summary{cursor:pointer;font-weight:700}
+.icoa-analytics-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.icoa-analytics-actions button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:6px 10px;font-size:12px}
+</style>
 </head>
 <body>
 <main class="page view-C" data-view="C" data-audience="adult" data-text-size="large">
@@ -274,6 +333,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div><div class="none">この言葉に合う教材はありません。検索語を変えてみてください。</div></section>
 <div class="search-strip"><b>キーワードや学年から、もっと探す</b><input class="search" type="search" placeholder="例：小学2年、語彙、印刷" aria-label="教材を絞り込む"><div class="chips"><button class="chip" data-filter="算数">算数</button><button class="chip" data-filter="国語">国語</button><button class="chip" data-filter="ゲーム">ゲーム</button><button class="chip" data-filter="プリント">プリント</button></div></div>
 <div class="lower" id="about"><div><h2>いこあプラスの教材について</h2><p>一人ひとりに合った学び方を大切にしながら、幼児・小学生向けの教材や学習アプリを制作しています。教材のねらいや使い方を短く確認して、教室やご家庭ですぐに活用できます。</p></div><div class="lower-links"><a href="#materials">新着教材を見る</a><a href="#materials">教材をすべて見る</a><a id="contact-email" href="mailto:icoaplus.matsuyama@gmail.com">icoaplus.matsuyama@gmail.com</a></div></div>
+
+<details id="icoa-analytics-settings"><summary>アクセス解析・動作確認設定</summary><p>Google Analyticsを使用し、閲覧や教材リンクの操作などを初期設定で集計します。計測を希望しない場合は下の「計測しない」を選択してください。検索欄の入力内容や氏名・解答は独自の計測イベントには送信しません。Googleによるデータ処理については <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">こちら</a> をご確認ください。</p><p>現在：<strong id="icoa-analytics-status">通常利用（計測あり）</strong></p><div class="icoa-analytics-actions"><button type="button" data-icoa-analytics-choice="allow">通常利用（計測する）</button><button type="button" data-icoa-analytics-choice="test">動作確認（計測しない）</button><button type="button" data-icoa-analytics-choice="deny">計測しない</button></div><p>設定はブラウザごとに保存されます。変更前に送信されたデータは取り消されません。</p></details>
 <footer class="footer"><span>© いこあプラス｜教材のひろば</span><span>利用について　・　お問い合わせ</span></footer>
 </div></main>
 <script>
