@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="たし算・ひき算・わり算の筆算の手順を、はがきサイズのカードで確かめられる印刷教材です。">
+<title>筆算の手順カード（はがきサイズ）</title>
+<style>
+  :root{
+    --ink:#243047; --muted:#5b6a7a; --cream:#fff8ea; --paper:#fffdf8;
+    --sky:#dff1fb; --sky-deep:#1f7a8c; --teal-dark:#0f5e6b;
+    --pink:#ffe3ec; --yellow:#fff3c4; --line:#cfe0e8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"UD Digi Kyokasho N-R","BIZ UDPGothic","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;
+    background:
+      radial-gradient(circle at 6% 6%, #fff1c8 0 10%, transparent 10.5%),
+      radial-gradient(circle at 94% 12%, #d9f1ec 0 11%, transparent 11.5%),
+      linear-gradient(180deg,#fdf6e3 0%,#eaf6fb 100%);
+    min-height:100vh;
+  }
+  .wrap{width:min(920px,100%);margin:0 auto;padding:28px 18px 110px}
+  header{
+    background:var(--paper);border:2px solid var(--line);border-radius:28px;
+    padding:26px 26px 22px;box-shadow:0 12px 30px rgba(53,73,94,.10);text-align:center;
+  }
+  .eyebrow{margin:0 0 6px;color:var(--sky-deep);font-weight:700;letter-spacing:.12em;font-size:.9rem}
+  h1{margin:0;font-size:clamp(1.55rem,5vw,2.3rem);font-weight:800;letter-spacing:.03em;line-height:1.35}
+  .lead{margin:14px auto 0;max-width:640px;color:var(--muted);line-height:1.8;font-size:1rem}
+  section{margin-top:26px}
+  h2{
+    display:inline-block;margin:0 0 14px;padding:6px 18px;border-radius:999px;
+    font-size:1.15rem;font-weight:800;letter-spacing:.06em;
+  }
+  .sec-add h2{background:var(--sky)} .sec-sub h2{background:var(--pink)} .sec-div h2{background:var(--yellow)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{
+    display:flex;flex-direction:column;gap:10px;background:var(--paper);
+    border:2px solid var(--line);border-radius:22px;padding:20px;
+    text-decoration:none;color:var(--ink);
+    box-shadow:0 8px 20px rgba(53,73,94,.08);
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--sky-deep);outline:none}
+  .card .name{font-size:1.12rem;font-weight:800;line-height:1.5}
+  .card .spec{color:var(--muted);font-size:.92rem;line-height:1.7}
+  .badge{
+    align-self:flex-start;padding:3px 12px;border-radius:999px;
+    background:var(--cream);border:1.5px solid #ecd9a8;
+    font-size:.82rem;font-weight:700;color:#7a5c14;
+  }
+  .open{
+    margin-top:auto;align-self:flex-start;padding:9px 20px;border-radius:999px;
+    background:var(--sky-deep);color:#fff;font-weight:800;font-size:.95rem;
+  }
+  .print{
+    margin-top:30px;background:var(--paper);border:2px solid var(--line);
+    border-radius:24px;padding:22px 26px;box-shadow:0 8px 20px rgba(53,73,94,.08);
+  }
+  .print h2{background:var(--sky);margin-bottom:12px}
+  .print ul{margin:0;padding-left:1.3em;line-height:1.9;color:var(--ink)}
+  .print li{margin:6px 0}
+  .print strong{color:var(--teal-dark)}
+  .home{
+    position:fixed;right:16px;bottom:16px;z-index:10;
+    display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;
+    background:#fff;color:var(--teal-dark);border:2px solid var(--teal-dark);
+    border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;
+    box-shadow:0 6px 16px rgba(15,94,107,.22);
+  }
+  .home:hover,.home:focus-visible{background:#e6f5f7;outline:none}
+  @media (max-width:480px){
+    .wrap{padding:18px 12px 104px}
+    header{padding:22px 16px 18px;border-radius:22px}
+    .print{padding:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">印刷教材</p>
+    <h1>筆算の手順カード（はがきサイズ）</h1>
+    <p class="lead">筆算の手順を1枚のカードで確かめられます。使いたいカードを選んで、PDFを開いて印刷してください。</p>
+  </header>
+
+  <section class="sec-add">
+    <h2>たし算</h2>
+    <div class="grid">
+      <a class="card" href="tejun-tashizan-nashi.html" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">たし算（くり上がりなし）</span>
+        <span class="spec">2けたと2けたの筆算。くり上がりのない計算の手順です。</span>
+        <span class="open">PDFを開く</span>
+      </a>
+      <a class="card" href="tejun-tashizan-ari.html" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">たし算（くり上がりあり）</span>
+        <span class="spec">2けたと2けたの筆算。くり上がりのある計算の手順です。</span>
+        <span class="open">PDFを開く</span>
+      </a>
+      <a class="card" href="tejun-tashizan-3keta.html" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">たし算（3けた）</span>
+        <span class="spec">2けたと2けたの筆算で、答えが3けたになる計算の手順です。</span>
+        <span class="open">PDFを開く</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec-sub">
+    <h2>ひき算</h2>
+    <div class="grid">
+      <a class="card" href="tejun-hikizan-douji.html" target="_blank" rel="noopener">
+        <span class="badge">A4に4枚・1ページ</span>
+        <span class="name">ひき算（同時処理）手順カード4枚</span>
+        <span class="spec">くり下がりなし／あり、それぞれ2けたと1けた・2けたと2けたの4枚です。</span>
+        <span class="open">PDFを開く</span>
+      </a>
+      <a class="card" href="tejun-hikizan-keiji.html" target="_blank" rel="noopener">
+        <span class="badge">A4に4枚・1ページ</span>
+        <span class="name">ひき算（継次処理）手順カード4枚</span>
+        <span class="spec">一の位・十の位・こたえと、順番に進める手順の4枚です。</span>
+        <span class="open">PDFを開く</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec-div">
+    <h2>わり算</h2>
+    <div class="grid">
+      <a class="card" href="tejun-warizan.html" target="_blank" rel="noopener">
+        <span class="badge">2ページ</span>
+        <span class="name">わり算の手順</span>
+        <span class="spec">「たてて・かけて・ひいて・おろす」の手順カードです。</span>
+        <span class="open">PDFを開く</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="print">
+    <h2>印刷のしかた</h2>
+    <ul>
+      <li><strong>たし算の3枚</strong>は、はがきサイズ（横148mm×縦100mm）のページです。はがきサイズの用紙に<strong>横向き・実寸（100%）</strong>で印刷してください。A4用紙に印刷する場合は、拡大・縮小をせず「実際のサイズ（100%）」を選ぶと、はがきサイズのまま印刷できます。</li>
+      <li><strong>ひき算の2つ</strong>は、A4横向きの1ページにカードが4枚並んでいます。A4用紙に<strong>横向き・実寸（100%）</strong>で印刷して、4枚に切り分けてください。</li>
+      <li><strong>わり算</strong>は2ページで、1ページの大きさは横約152mm×縦約114mmと、はがきより少し大きめです。実寸（100%）で印刷する場合はA4などの用紙を使ってください。はがきサイズの用紙に印刷する場合は「用紙に合わせる」を選ぶと、少し縮小されて収まります。</li>
+    </ul>
+  </div>
+</div>
+<a class="home" href="https://icoaplus.github.io/materials/">ホームにもどる</a>
+</body>
+</html>
