@@ -63,6 +63,22 @@
   .print ul{margin:0;padding-left:1.3em;line-height:1.9;color:var(--ink)}
   .print li{margin:6px 0}
   .print strong{color:var(--teal-dark)}
+
+  .zipbox{
+    margin-top:26px;background:var(--paper);border:2px solid var(--line);
+    border-radius:24px;padding:22px 26px;box-shadow:0 8px 20px rgba(53,73,94,.08);
+    text-align:center;
+  }
+  .zipbox h2{background:var(--yellow)}
+  .zipbox p{margin:0 auto 14px;max-width:640px;color:var(--muted);line-height:1.8}
+  .zipbox button{
+    font:inherit;cursor:pointer;border-radius:999px;font-weight:800;
+    min-height:56px;padding:14px 30px;width:min(480px,100%);
+    background:var(--sky-deep);color:#fff;border:2px solid var(--sky-deep);
+    font-size:1.08rem;box-shadow:0 8px 20px rgba(31,122,140,.28);
+  }
+  .zipbox button:disabled{opacity:.55;cursor:default}
+  .zipstatus{min-height:1.6em;color:var(--teal-dark);font-weight:700;margin:10px 0 0}
   .home{
     position:fixed;right:16px;bottom:16px;z-index:10;
     display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;
@@ -83,29 +99,37 @@
   <header>
     <p class="eyebrow">印刷教材</p>
     <h1>筆算の手順カード（はがきサイズ）</h1>
-    <p class="lead">筆算の手順を1枚のカードで確かめられます。使いたいカードを選んで、PDFを開いて印刷してください。</p>
+    <p class="lead">筆算の手順を1枚のカードで確かめられます。使いたいカードを選ぶと、カードの見本と「PDFを保存・印刷する」ボタンが開きます。</p>
   </header>
+
+
+  <div class="zipbox">
+    <h2>まとめてダウンロード</h2>
+    <p>手順カード6件のPDFを、ZIPファイル（約11MB）にまとめて保存できます。iPhone・iPadでは、共有画面から「ファイルに保存」を選んでください。</p>
+    <button id="zipBtn" type="button">6件まとめてダウンロード（ZIP）</button>
+    <p class="zipstatus" id="zipStatus" role="status"></p>
+  </div>
 
   <section class="sec-add">
     <h2>たし算</h2>
     <div class="grid">
-      <a class="card" href="tejun-tashizan-nashi.html" target="_blank" rel="noopener">
+      <a class="card" href="tejun-tashizan-nashi.html?v=2" target="_blank" rel="noopener">
         <span class="badge">はがきサイズ・1ページ</span>
         <span class="name">たし算（くり上がりなし）</span>
         <span class="spec">2けたと2けたの筆算。くり上がりのない計算の手順です。</span>
-        <span class="open">PDFを開く</span>
+        <span class="open">開く・保存する</span>
       </a>
-      <a class="card" href="tejun-tashizan-ari.html" target="_blank" rel="noopener">
+      <a class="card" href="tejun-tashizan-ari.html?v=2" target="_blank" rel="noopener">
         <span class="badge">はがきサイズ・1ページ</span>
         <span class="name">たし算（くり上がりあり）</span>
         <span class="spec">2けたと2けたの筆算。くり上がりのある計算の手順です。</span>
-        <span class="open">PDFを開く</span>
+        <span class="open">開く・保存する</span>
       </a>
-      <a class="card" href="tejun-tashizan-3keta.html" target="_blank" rel="noopener">
+      <a class="card" href="tejun-tashizan-3keta.html?v=2" target="_blank" rel="noopener">
         <span class="badge">はがきサイズ・1ページ</span>
         <span class="name">たし算（3けた）</span>
         <span class="spec">2けたと2けたの筆算で、答えが3けたになる計算の手順です。</span>
-        <span class="open">PDFを開く</span>
+        <span class="open">開く・保存する</span>
       </a>
     </div>
   </section>
@@ -113,17 +137,17 @@
   <section class="sec-sub">
     <h2>ひき算</h2>
     <div class="grid">
-      <a class="card" href="tejun-hikizan-douji.html" target="_blank" rel="noopener">
+      <a class="card" href="tejun-hikizan-douji.html?v=2" target="_blank" rel="noopener">
         <span class="badge">A4に4枚・1ページ</span>
         <span class="name">ひき算（同時処理）手順カード4枚</span>
         <span class="spec">くり下がりなし／あり、それぞれ2けたと1けた・2けたと2けたの4枚です。</span>
-        <span class="open">PDFを開く</span>
+        <span class="open">開く・保存する</span>
       </a>
-      <a class="card" href="tejun-hikizan-keiji.html" target="_blank" rel="noopener">
+      <a class="card" href="tejun-hikizan-keiji.html?v=2" target="_blank" rel="noopener">
         <span class="badge">A4に4枚・1ページ</span>
         <span class="name">ひき算（継次処理）手順カード4枚</span>
         <span class="spec">一の位・十の位・こたえと、順番に進める手順の4枚です。</span>
-        <span class="open">PDFを開く</span>
+        <span class="open">開く・保存する</span>
       </a>
     </div>
   </section>
@@ -131,11 +155,11 @@
   <section class="sec-div">
     <h2>わり算</h2>
     <div class="grid">
-      <a class="card" href="tejun-warizan.html" target="_blank" rel="noopener">
+      <a class="card" href="tejun-warizan.html?v=2" target="_blank" rel="noopener">
         <span class="badge">2ページ</span>
         <span class="name">わり算の手順</span>
         <span class="spec">「たてて・かけて・ひいて・おろす」の手順カードです。</span>
-        <span class="open">PDFを開く</span>
+        <span class="open">開く・保存する</span>
       </a>
     </div>
   </section>
@@ -143,6 +167,7 @@
   <div class="print">
     <h2>印刷のしかた</h2>
     <ul>
+      <li><strong>iPhone・iPadの場合</strong>は、カードを開いて<strong>「PDFを保存・印刷する」</strong>を押してください。共有画面から「ファイルに保存」や「プリント」が選べます。</li>
       <li><strong>たし算の3枚</strong>は、はがきサイズ（横148mm×縦100mm）のページです。はがきサイズの用紙に<strong>横向き・実寸（100%）</strong>で印刷してください。A4用紙に印刷する場合は、拡大・縮小をせず「実際のサイズ（100%）」を選ぶと、はがきサイズのまま印刷できます。</li>
       <li><strong>ひき算の2つ</strong>は、A4横向きの1ページにカードが4枚並んでいます。A4用紙に<strong>横向き・実寸（100%）</strong>で印刷して、4枚に切り分けてください。</li>
       <li><strong>わり算</strong>は2ページで、1ページの大きさは横約152mm×縦約114mmと、はがきより少し大きめです。実寸（100%）で印刷する場合はA4などの用紙を使ってください。はがきサイズの用紙に印刷する場合は「用紙に合わせる」を選ぶと、少し縮小されて収まります。</li>
@@ -150,5 +175,144 @@
   </div>
 </div>
 <a class="home" href="https://icoaplus.github.io/materials/">ホームにもどる</a>
+
+<script>
+(function () {
+  var FILES = [
+    ["tejun-tashizan-nashi.html?v=2", "たしざん（くりあがりなし）.pdf"],
+    ["tejun-tashizan-ari.html?v=2", "たしざん（くりあがりあり）.pdf"],
+    ["tejun-tashizan-3keta.html?v=2", "たしざん（3けた）.pdf"],
+    ["tejun-hikizan-douji.html?v=2", "ひきざん（同時処理）手順カード4枚.pdf"],
+    ["tejun-hikizan-keiji.html?v=2", "ひきざん（継次処理）手順カード4枚.pdf"],
+    ["tejun-warizan.html?v=2", "わりざんの手順.pdf"]
+  ];
+  var ZIP_NAME = "筆算の手順カード6件.zip";
+  var btn = document.getElementById("zipBtn");
+  var statusEl = document.getElementById("zipStatus");
+  var zipFile = null, zipUrl = null;
+
+  var CRC_TABLE = null;
+  function crc32(bytes) {
+    if (!CRC_TABLE) {
+      CRC_TABLE = new Int32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[n] = c;
+      }
+    }
+    var crc = -1;
+    for (var i = 0; i < bytes.length; i++)
+      crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
+    return (crc ^ -1) >>> 0;
+  }
+  function u16(v) { return new Uint8Array([v & 255, (v >> 8) & 255]); }
+  function u32(v) { return new Uint8Array([v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >> 24) & 255]); }
+  function concat(parts) {
+    var len = 0, i;
+    for (i = 0; i < parts.length; i++) len += parts[i].length;
+    var out = new Uint8Array(len), off = 0;
+    for (i = 0; i < parts.length; i++) { out.set(parts[i], off); off += parts[i].length; }
+    return out;
+  }
+  // Stored (uncompressed) ZIP with UTF-8 filenames; PDFs are already compressed.
+  function buildZip(entries) {
+    var enc = new TextEncoder();
+    var parts = [], central = [], offset = 0;
+    entries.forEach(function (e) {
+      var name = enc.encode(e.name);
+      var crc = crc32(e.bytes);
+      var local = concat([
+        u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21),
+        u32(crc), u32(e.bytes.length), u32(e.bytes.length),
+        u16(name.length), u16(0), name
+      ]);
+      parts.push(local, e.bytes);
+      central.push(concat([
+        u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21),
+        u32(crc), u32(e.bytes.length), u32(e.bytes.length),
+        u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name
+      ]));
+      offset += local.length + e.bytes.length;
+    });
+    var cdSize = 0;
+    central.forEach(function (c) { cdSize += c.length; });
+    var end = concat([
+      u32(0x06054b50), u16(0), u16(0), u16(entries.length), u16(entries.length),
+      u32(cdSize), u32(offset), u16(0)
+    ]);
+    return new Blob(parts.concat(central, [end]), {type: "application/zip"});
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function downloadZip() {
+    var a = document.createElement("a");
+    a.href = zipUrl;
+    a.download = ZIP_NAME;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    statusEl.textContent = "ZIPを保存しました。ダウンロードを確認してください。";
+  }
+  function saveZip() {
+    if (isIOS() && zipFile && navigator.canShare && navigator.canShare({files: [zipFile]})) {
+      return navigator.share({files: [zipFile], title: "筆算の手順カード6件"});
+    }
+    downloadZip();
+    return Promise.resolve();
+  }
+  btn.addEventListener("click", function () {
+    if (zipFile) {  // second tap: save the prepared ZIP inside this gesture
+      saveZip().catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        downloadZip();
+      });
+      return;
+    }
+    btn.disabled = true;
+    var entries = [];
+    var chain = Promise.resolve();
+    FILES.forEach(function (f, idx) {
+      chain = chain.then(function () {
+        statusEl.textContent = "ZIPを準備しています…（" + (idx + 1) + "／" + FILES.length + "）";
+        return fetch(f[0]).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function (text) {
+          var m = text.match(/var b64 = "([A-Za-z0-9+/=]+)";/);
+          if (!m) throw new Error("pdf data not found");
+          var bin = atob(m[1]);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          entries.push({name: f[1], bytes: bytes});
+        });
+      });
+    });
+    chain.then(function () {
+      var blob = buildZip(entries);
+      entries = null;
+      try { zipFile = new File([blob], ZIP_NAME, {type: "application/zip"}); }
+      catch (e) { zipFile = blob; }
+      zipUrl = URL.createObjectURL(blob);
+      btn.disabled = false;
+      btn.textContent = "ZIPを保存する";
+      statusEl.textContent = "ZIPの準備ができました。";
+      // Try to save right away; on iOS the share sheet may need a fresh
+      // tap after the async preparation, in which case the button above
+      // (now "ZIPを保存する") handles it.
+      return saveZip().catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        statusEl.textContent = "ZIPの準備ができました。「ZIPを保存する」を押してください。";
+      });
+    }).catch(function () {
+      btn.disabled = false;
+      statusEl.textContent = "ZIPの準備に失敗しました。通信環境を確認して、もう一度押してください。";
+    });
+  });
+})();
+</script>
 </body>
 </html>
