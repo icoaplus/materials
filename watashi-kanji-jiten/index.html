@@ -143,7 +143,7 @@ body.bookMode article.paper{display:none}
 @keyframes flipPrev{0%{transform:rotateY(0)}45%{transform:rotateY(16deg) translateX(8px)}100%{transform:rotateY(0)}}
 .bookSpread.flip-next{animation:flipNext .38s ease}
 .bookSpread.flip-prev{animation:flipPrev .38s ease}
-#indexPanel{display:none;max-height:30vh;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper);overflow:auto}
+#indexPanel{display:none;max-height:26vh;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper);overflow:auto}
 #indexPanel.open{display:block}
 #indexPanel h3{margin:10px 0 6px;font-size:13px;color:#7a8578}
 #indexPanel h3:first-child{margin-top:0}
@@ -160,32 +160,111 @@ html[data-theme="stationery"] .bookSpread{border:3px solid #bfe3ee;border-radius
 html[data-theme="stationery"] .indexChips button{border-radius:14px}
 html[data-theme="library"] .bookSpread{border-color:#d5d2bd;box-shadow:0 12px 30px rgba(47,74,66,.25)}
 html[data-theme="paper"] .bookSpread{background:repeating-linear-gradient(#fffaf0,#fffaf0 33px,#f3e8cf 34px);border-color:#dcc49b}
+
+/* v3: cover, spread details, tabs, jibiki rows, stamp, samples */
+:root{--cover:#a34a3a;--cover2:#8c3b2e;--gold:#c9a86a}
+html[data-theme="stationery"]{--cover:#2e9db8;--cover2:#19708c;--gold:#ffd34d}
+html[data-theme="library"]{--cover:#2f5d50;--cover2:#244a3f;--gold:#c9a86a}
+#coverView{display:none;flex:1;min-height:0;align-items:center;justify-content:center;gap:40px;padding:10px}
+body.coverMode #coverView{display:flex}
+body.coverMode #bookView,body.coverMode article.paper{display:none}
+.bookCover{width:min(380px,40vw);aspect-ratio:3/4;max-height:100%;border-radius:10px 22px 22px 10px;position:relative;background:linear-gradient(100deg,var(--cover2) 0 24px,var(--cover) 24px 32px,var(--cover) 70%);box-shadow:16px 22px 40px rgba(70,50,20,.35);color:#f7efdb;padding:36px 34px 30px 56px;display:flex;flex-direction:column}
+.bookCover::before{content:"";position:absolute;inset:14px 14px 14px 40px;border:2px solid var(--gold);border-radius:6px 14px 14px 6px;pointer-events:none;opacity:.8}
+.bookCover .kicker{letter-spacing:.5em;font-size:12px;color:var(--gold);text-align:center}
+html[data-theme] .bookCover h1{color:#f7efdb;font-family:var(--kanji-font);font-size:46px;line-height:1.35;text-align:center;margin:20px 0 4px;letter-spacing:.1em;color:#f7efdb}
+.bookCover .bigKanji{font-family:var(--kanji-font);font-size:104px;line-height:1;text-align:center;color:#f3e6c4;margin:6px 0}
+.bookCover .owner{margin-top:auto;text-align:center;font-size:16px}
+.bookCover .owner input{background:transparent;border:none;border-bottom:1.5px dashed var(--gold);color:#fff8e6;font-size:18px;text-align:center;width:140px;padding:2px 4px;font-family:var(--kanji-font)}
+.coverSide{max-width:330px}
+.coverSide h2{font-size:24px;margin:0 0 10px}
+.coverSide p{font-size:15px;line-height:1.9;margin:0 0 16px}
+.coverStats{display:flex;gap:12px;margin-bottom:20px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px 18px;text-align:center}
+.stat b{display:block;font-size:28px;font-family:var(--kanji-font);color:var(--teal)}
+.stat span{font-size:12px;color:#7a8578}
+.coverBtns{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.coverBtns button{font-size:16px;padding:11px 22px;border-radius:999px}
+.linkBtn{background:none;border:none;text-decoration:underline;font-size:14px;color:inherit}
+.bookYomi{font-family:var(--kanji-font);font-size:24px;letter-spacing:.35em;color:#7d6c4e;min-height:32px}
+.gradeSeal{border:2px solid var(--teal);color:var(--teal);border-radius:8px;padding:3px 10px;font-size:14px;transform:rotate(-4deg);font-family:var(--kanji-font)}
+.sampleRibbon{position:absolute;top:16px;right:-30px;transform:rotate(38deg);background:#e8b84b;color:#6b4a00;font-size:12px;font-weight:700;padding:4px 38px;letter-spacing:.3em;z-index:3}
+.bookPage.left{position:relative;overflow:hidden}
+.stampMark{position:absolute;right:26px;bottom:54px;width:92px;height:92px;border:3.5px solid #c23b2e;border-radius:50%;color:#c23b2e;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-family:var(--kanji-font);background:rgba(255,248,238,.55);z-index:2}
+.stampMark b{font-size:30px;line-height:1}.stampMark span{font-size:13px;letter-spacing:.25em}
+.bookExample{font-size:17px;margin-top:8px}.bookExample b{color:var(--teal);font-family:var(--kanji-font);font-size:19px}
+.bookActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bookActions button{font-size:13px;min-height:40px;border-radius:999px}
+#rowTabs{display:flex;flex-direction:column;gap:5px;justify-content:center}
+#rowTabs button{width:44px;padding:8px 0 8px 4px;border:1.5px solid var(--line);border-left:none;border-radius:0 10px 10px 0;font-family:var(--kanji-font);font-size:15px;text-align:left;min-height:38px}
+#rowTabs button:nth-child(5n+1){background:#f6d9c8}#rowTabs button:nth-child(5n+2){background:#f9ecc0}
+#rowTabs button:nth-child(5n+3){background:#d9e8c9}#rowTabs button:nth-child(5n+4){background:#c9dfec}
+#rowTabs button:nth-child(5n+5){background:#e3d4ee}
+#rowTabs button.here{font-weight:700;box-shadow:inset -4px 0 0 var(--teal)}
+.bookStage{grid-template-columns:52px minmax(0,1fr) 52px 46px}
+.indexRow{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border:none;border-bottom:1px dotted var(--line);padding:7px 10px;font-size:15px;border-radius:8px;min-height:44px}
+.indexRow:hover{background:rgba(0,0,0,.04)}
+.indexRow .k{font-family:var(--kanji-font);font-size:30px;width:46px;flex:none;text-align:center}
+.indexRow .y{width:120px;flex:none;color:#7d6c4e;font-family:var(--kanji-font);letter-spacing:.12em}
+.indexRow .m{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.indexRow .g{color:#7a8578;font-size:12px;flex:none}
+.indexRow .dot{color:#c23b2e;width:20px;flex:none;text-align:center}
+.stampChips{display:flex;gap:5px}
+.stampChips button{font-size:12px;min-height:36px;padding:6px 10px;border-radius:999px}
+.stampChips button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.yomiField,.exampleField{display:grid;gap:4px;font-size:12px;margin-top:8px;text-align:left}
+.yomiField input,.exampleField input{border:1px solid var(--line);border-radius:8px;background:#fffdf6;padding:8px 10px;font-size:16px;min-height:40px;width:100%}
+#stampToggle[aria-pressed=true]{border-color:#c23b2e;color:#c23b2e;font-weight:bold}
+
+/* grade bands: stationery=low (cute, bigger), paper=middle (brighter), library=high (calm prototype) */
+html[data-theme="stationery"] body{font-size:17px}
+html[data-theme="stationery"] button{min-height:48px}
+html[data-theme="stationery"] .bookKanji{font-size:clamp(120px,17vw,200px)}
+html[data-theme="stationery"] .bookMeaning{font-size:21px}
+html[data-theme="stationery"] .indexRow .k{font-size:34px}
+html[data-theme="stationery"] .bookCover{border-radius:18px 30px 30px 18px}
+html[data-theme="stationery"] .stampMark{border-color:#ff7089;color:#d6336c}
+html[data-theme="paper"] body{background:#f7ecd4}
+html[data-theme="paper"] .primary{background:#c05a3a;border-color:#a34a3a}
+html[data-theme="paper"] .bookCover{background:linear-gradient(100deg,#a34a3a 0 24px,#c05a3a 24px 32px,#c96a45 70%)}
 @media(max-width:680px){.bookStage{grid-template-columns:40px minmax(0,1fr) 40px}.bookPage{padding:14px}.bookKanji{font-size:84px}.bookMeaning{font-size:16px}}
 
 </style>
-<div id="dictionaryApp"><header><div class="brand"><span class="seal">字</span><div><h1>my漢字じてん</h1><small>かいて、えがいて、ことばにしよう。</small></div></div><div class="metadata"><label>学年のしるし<select id="grade" aria-label="学年のしるし"><option value="">未設定</option><option>１年</option><option>２年</option><option>３年</option><option>４年</option><option>５年</option><option>６年</option><option>その他</option></select></label><label>単元のしるし<input id="unit" list="units" placeholder="例：春のことば" maxlength="100"><datalist id="units"></datalist></label><span id="ownerLabel"></span></div><div class="headActions"><label class="themePick">外観<select id="themeSelect" aria-label="外観を選ぶ"><option value="paper">紙の辞典</option><option value="stationery">明るい文房具</option><option value="library">図書室</option></select></label><a class="homeLink" href="https://icoaplus.github.io/materials/#mat-watashi-kanji-jiten">⌂ ホームにもどる</a><button id="new" class="primary">＋ あたらしく作る</button></div></header>
+<div id="dictionaryApp"><header><div class="brand"><span class="seal">字</span><div><h1>my漢字じてん</h1><small>かいて、えがいて、ことばにしよう。</small></div></div><div class="metadata"><label>学年のしるし<select id="grade" aria-label="学年のしるし"><option value="">未設定</option><option>１年</option><option>２年</option><option>３年</option><option>４年</option><option>５年</option><option>６年</option><option>その他</option></select></label><label>単元のしるし<input id="unit" list="units" placeholder="例：春のことば" maxlength="100"><datalist id="units"></datalist></label><span id="ownerLabel"></span></div><div class="headActions"><label class="themePick">ようすを かえる<select id="themeSelect" aria-label="ようすを選ぶ"><option value="stationery">かわいい（1・2年）</option><option value="paper">ふつう（3・4年）</option><option value="library">おちついた（5・6年）</option></select></label><a class="homeLink" href="https://icoaplus.github.io/materials/#mat-watashi-kanji-jiten">⌂ ホームにもどる</a><button id="new" class="primary">＋ あたらしく作る</button></div></header>
 <main><aside><label class="profileLabel">つかう人<select id="profile" aria-label="利用者"></select></label><div class="profileActions"><button id="addProfile">＋ つかう人を追加</button><button id="renameProfile">名前を変更</button></div><div class="asidehead"><h2>わたしのページ</h2><span id="count">0字</span></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="漢字・意味でさがす" aria-label="漢字・意味・単元で検索"></label><div class="filterLabel">学年でえらぶ</div><div id="gradeTabs" class="tabs" role="group" aria-label="学年で絞り込み"></div><div class="filterLabel">単元でえらぶ</div><div id="unitTabs" class="tabs" role="group" aria-label="単元で絞り込み"></div><div id="list"></div><div class="backup"><button id="printCurrent">このページを印刷・PDF</button><button id="printList">表示中の一覧を印刷・PDF</button><button id="fontButton">UD教科書体ファイルを設定</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden><div id="fontStatus" class="fontStatus">端末に入っているUD教科書体を優先します。</div><label class="fontPick">字のフォント<select id="fontSelect" aria-label="字のフォントを選ぶ"><option value="kyokasho">教科書体（おすすめ）</option><option value="mincho">明朝</option><option value="gothic">ゴシック</option><option value="udgothic">UDゴシック</option></select></label><div class="fontStatus">明朝・ゴシックは、とめ・はね・はらいが学習用の字形と違う字があります。お手本は教科書体がおすすめです。</div><button id="export">データを書き出す</button><button id="import">データを読み込む</button><input type="file" id="importfile" accept="application/json,.json" hidden><a class="dlLink" href="index.html" download="わたしの漢字じてん.html">このアプリをダウンロード</a><p>書いた内容は自動で、この端末のブラウザの中に保存します。ブラウザのデータを消すと消えます。ほかの端末やブラウザへは、書き出して移せます。</p></div></aside>
-<section class="workspace"><div class="pagebar"><div class="modeTabs" role="group" aria-label="画面の切り替え"><button id="modeEdit" aria-pressed="true">✎ 作る</button><button id="modeBook" aria-pressed="false">📖 めくって引く</button></div><span id="pageLabel">あたらしいページ</span><span id="status" role="status">かいてみよう</span></div><article class="paper"><div class="three"><section class="kanji"><h2><span>01</span> 漢字</h2><div class="square"><input id="kanji" placeholder="字" aria-label="漢字" maxlength="2" autocomplete="off"></div><p>おぼえたい漢字を１字</p></section><section class="art"><h2><span>02</span> えを かこう <small>じゆう</small></h2><div class="tools"><div class="colors" role="group" aria-label="ペンの色"><button class="color selected" data-color="#303c43" style="--c:#303c43" aria-label="黒"></button><button class="color" data-color="#d15a64" style="--c:#d15a64" aria-label="赤"></button><button class="color" data-color="#397ab1" style="--c:#397ab1" aria-label="青"></button><button class="color" data-color="#458b69" style="--c:#458b69" aria-label="緑"></button><button class="color" data-color="#e5ab35" style="--c:#e5ab35" aria-label="黄"></button></div><select id="width" aria-label="線の太さ"><option value="4">ほそい</option><option value="8" selected>ふつう</option><option value="16">ふとい</option></select><button id="eraser" aria-pressed="false">消しゴム</button><button id="undo">もどす</button><button id="clear">全て消す</button></div><div class="canvasbox"><canvas id="drawing" width="1000" height="720" aria-label="自由に絵を描く欄"></canvas><span id="artHint">ゆびやペンで、じゆうにかこう</span></div></section></div><section class="meaning"><h2><span>03</span> いみを かこう</h2><textarea id="meaning" placeholder="どんな いみかな？　じぶんの ことばで かいてみよう。" aria-label="漢字の意味"></textarea></section><div class="paperfoot"><span>わたしだけの、漢字の１ページ。</span><div><button id="delete" class="danger" hidden>このページを削除</button><button id="save" class="primary">✓ 保存する</button></div></div></article>
+<section class="workspace"><div class="pagebar"><div class="modeTabs" role="group" aria-label="画面の切り替え"><button id="modeCover" aria-pressed="true">表紙</button><button id="modeEdit" aria-pressed="false">✎ 作る</button><button id="modeBook" aria-pressed="false">📖 めくって引く</button></div><span id="pageLabel">あたらしいページ</span><span id="status" role="status">かいてみよう</span></div><article class="paper"><div class="three"><section class="kanji"><h2><span>01</span> 漢字</h2><div class="square"><input id="kanji" placeholder="字" aria-label="漢字" maxlength="2" autocomplete="off"></div><p>おぼえたい漢字を１字</p><label class="yomiField">よみかた<input id="yomi" placeholder="じ" maxlength="30" autocomplete="off"></label></section><section class="art"><h2><span>02</span> えを かこう <small>じゆう</small></h2><div class="tools"><div class="colors" role="group" aria-label="ペンの色"><button class="color selected" data-color="#303c43" style="--c:#303c43" aria-label="黒"></button><button class="color" data-color="#d15a64" style="--c:#d15a64" aria-label="赤"></button><button class="color" data-color="#397ab1" style="--c:#397ab1" aria-label="青"></button><button class="color" data-color="#458b69" style="--c:#458b69" aria-label="緑"></button><button class="color" data-color="#e5ab35" style="--c:#e5ab35" aria-label="黄"></button></div><select id="width" aria-label="線の太さ"><option value="4">ほそい</option><option value="8" selected>ふつう</option><option value="16">ふとい</option></select><button id="eraser" aria-pressed="false">消しゴム</button><button id="undo">もどす</button><button id="clear">全て消す</button></div><div class="canvasbox"><canvas id="drawing" width="1000" height="720" aria-label="自由に絵を描く欄"></canvas><span id="artHint">ゆびやペンで、じゆうにかこう</span></div></section></div><section class="meaning"><h2><span>03</span> いみを かこう</h2><textarea id="meaning" placeholder="どんな いみかな？　じぶんの ことばで かいてみよう。" aria-label="漢字の意味"></textarea><label class="exampleField">つかいかた（れいの ことば）<input id="example" placeholder="字を かく" maxlength="100" autocomplete="off"></label></section><div class="paperfoot"><span>わたしだけの、漢字の１ページ。</span><div><button id="delete" class="danger" hidden>このページを削除</button><button id="stampToggle" aria-pressed="false">○ おぼえた印</button><button id="save" class="primary">✓ 保存する</button></div></div></article>
+<section id="coverView" aria-label="表紙">
+<div class="bookCover"><div class="kicker">わ た し の</div><h1>漢字じてん</h1><div class="bigKanji">字</div>
+<div class="owner"><input id="ownerName" type="text" placeholder="なまえ" maxlength="20" aria-label="じてんの持ち主の名前"> の じてん</div></div>
+<div class="coverSide"><h2>じぶんで つくる、<br>じぶんの じてん。</h2>
+<p>おぼえたい漢字を1字ずつページにして、絵と「じぶんのことばの意味」を書いていきます。たまったら、めくって引ける本になります。</p>
+<div class="coverStats"><div class="stat"><b id="statPages">0</b><span>ページ</span></div><div class="stat"><b id="statStamps">0</b><span>おぼえた印</span></div></div>
+<div class="coverBtns"><button id="openBookBtn" class="primary">じてんを ひらく</button>
+<button id="openIndexBtn">じびきで 引く</button>
+<button id="nextYetBtn">つぎの まだの字へ</button>
+<button id="addSamplesBtn" class="linkBtn" hidden>見本のページを入れる</button>
+<button id="removeSamplesBtn" class="linkBtn" hidden>見本のページを消す</button></div></div>
+</section>
+
 <section id="bookView" aria-label="辞典をめくって引く">
-<div class="bookTools"><label class="search"><span>⌕</span><input id="bookSearch" type="search" placeholder="漢字・意味・単元で字引する" aria-label="辞典を検索"></label><span id="bookCount"></span><button id="indexToggle" aria-expanded="false">見出し字の一覧</button><button id="editThis" class="primary">このページを直す</button></div>
+<div class="bookTools"><label class="search"><span>⌕</span><input id="bookSearch" type="search" placeholder="漢字・意味・単元で字引する" aria-label="辞典を検索"></label><span id="bookCount"></span><span class="stampChips" role="group" aria-label="おぼえた印で絞り込み"><button data-stamp="" aria-pressed="true">印：すべて</button><button data-stamp="yet" aria-pressed="false">まだ</button><button data-stamp="done" aria-pressed="false">おぼえた</button></span><button id="indexToggle" aria-expanded="false">じびき</button><button id="editThis" class="primary">このページを直す</button></div>
 <div id="indexPanel" aria-label="見出し字の一覧"></div>
-<div class="bookStage"><button id="prevPage" class="flipBtn" aria-label="前のページへ">‹</button><div id="bookSpread" class="bookSpread"></div><button id="nextPage" class="flipBtn" aria-label="次のページへ">›</button></div>
+<div class="bookStage"><button id="prevPage" class="flipBtn" aria-label="前のページへ">‹</button><div id="bookSpread" class="bookSpread"></div><button id="nextPage" class="flipBtn" aria-label="次のページへ">›</button><nav id="rowTabs" aria-label="つめ（行の見出し）"></nav></div>
 <div class="bookFoot"><span id="pageNum"></span><span>ページの左右を押す・横にスワイプ・←→キーでもめくれます</span></div>
 </section>
-<p class="note">書いた内容は自動で保存します。左の一覧や「めくって引く」の見出し字から、目的の字へ飛べます。保存したページは、左の一覧から開いて書き直せます。</p></section></main></div><section id="printArea"></section><dialog id="profileDialog"><form id="profileForm"><h2>つかう人を追加</h2><label>名前・ニックネーム<input id="profileName" maxlength="40" required autocomplete="off"></label><p>同じタブレットで、辞典を分けて保存します。</p><div><button type="button" id="cancelProfile">やめる</button><button class="primary">追加する</button></div></form></dialog><script>'use strict';
+<p class="note">書いた内容は自動で保存します。左の一覧や「めくって引く」のじびきから、目的の字へ飛べます。保存したページは、左の一覧から開いて書き直せます。</p></section></main></div><section id="printArea"></section><dialog id="profileDialog"><form id="profileForm"><h2>つかう人を追加</h2><label>名前・ニックネーム<input id="profileName" maxlength="40" required autocomplete="off"></label><p>同じタブレットで、辞典を分けて保存します。</p><div><button type="button" id="cancelProfile">やめる</button><button class="primary">追加する</button></div></form></dialog><script>'use strict';
 const $=id=>document.getElementById(id), KEY='icoa-kanji-dictionary-v1';
-let records=[],current=null,strokes=[],dirty=false,activeStroke=null,color='#303c43',eraser=false,db,profiles=[],profileId='legacy',gradeFilter='',unitFilter='',renaming=false,saveTimer=null,saving=false,saveAgain=false;
+let records=[],current=null,strokes=[],dirty=false,stamped=false,sampleFlag=false,samplePic='',activeStroke=null,color='#303c43',eraser=false,db,profiles=[],profileId='legacy',gradeFilter='',unitFilter='',renaming=false,saveTimer=null,saving=false,saveAgain=false;
 const canvas=$('drawing'),ctx=canvas.getContext('2d');
 function uid(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')}
 const opening=indexedDB.open(KEY,2);
 opening.onupgradeneeded=e=>{const d=opening.result,tx=opening.transaction;if(!d.objectStoreNames.contains('pages'))d.createObjectStore('pages',{keyPath:'id'});if(!d.objectStoreNames.contains('profiles'))d.createObjectStore('profiles',{keyPath:'id'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'id'});tx.objectStore('profiles').put({id:'legacy',name:'これまでの辞典'});const cursor=tx.objectStore('pages').openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(c){if(!c.value.profileId)c.update({...c.value,profileId:'legacy',grade:'',unit:''});c.continue()}}};
 opening.onblocked=()=>status('ほかのタブの辞典を閉じて、開き直してください');
 opening.onerror=()=>{status('保存機能を開けません。ブラウザの設定を確認してください。');$('save').disabled=true};
-opening.onsuccess=async()=>{db=opening.result;db.onversionchange=()=>db.close();try{records=await request(db.transaction('pages').objectStore('pages').getAll());profiles=await request(db.transaction('profiles').objectStore('profiles').getAll());const settings=await request(db.transaction('settings').objectStore('settings').getAll());profileId=settings.find(x=>x.id==='activeProfile')?.value||'legacy';if(!profiles.some(p=>p.id===profileId))profileId=profiles[0].id;renderProfiles();renderTabs();renderList();const draft=settings.find(x=>x.id==='draft')?.value;if(draft&&draft.profileId===profileId&&(draft.kanji||draft.meaning||(draft.strokes&&draft.strokes.length))){current=draft.current&&records.some(r=>r.id===draft.current)?draft.current:null;$('grade').value=draft.grade||'';$('unit').value=draft.unit||'';strokes=structuredClone(draft.strokes||[]);$('kanji').value=draft.kanji||'';$('meaning').value=draft.meaning||'';dirty=true;$('delete').hidden=!current;$('pageLabel').textContent=draft.kanji?'「'+draft.kanji+'」のページ':'あたらしいページ';redraw();renderList();scheduleSave()}const font=settings.find(x=>x.id==='udFont');if(font){try{await installFont(font.data)}catch{$('fontStatus').textContent='保存したフォントを読み込めません。設定し直してください。'}}status('かいてみよう');$('ownerLabel').textContent=profileName()+' のページ'}catch{status('保存データを読み込めませんでした')}};
+opening.onsuccess=async()=>{db=opening.result;db.onversionchange=()=>db.close();try{records=(await request(db.transaction('pages').objectStore('pages').getAll())).map(r=>({yomi:'',example:'',stamped:false,sample:false,samplePic:'',...r}));profiles=await request(db.transaction('profiles').objectStore('profiles').getAll());const settings=await request(db.transaction('settings').objectStore('settings').getAll());profileId=settings.find(x=>x.id==='activeProfile')?.value||'legacy';if(!profiles.some(p=>p.id===profileId))profileId=profiles[0].id;renderProfiles();renderTabs();renderList();const draft=settings.find(x=>x.id==='draft')?.value;if(draft&&draft.profileId===profileId&&(draft.kanji||draft.meaning||(draft.strokes&&draft.strokes.length))){current=draft.current&&records.some(r=>r.id===draft.current)?draft.current:null;$('grade').value=draft.grade||'';$('unit').value=draft.unit||'';strokes=structuredClone(draft.strokes||[]);$('kanji').value=draft.kanji||'';$('meaning').value=draft.meaning||'';$('yomi').value=draft.yomi||'';$('example').value=draft.example||'';stamped=!!draft.stamped;sampleFlag=!!draft.sample;samplePic=draft.samplePic||'';syncStampToggle();dirty=true;$('delete').hidden=!current;$('pageLabel').textContent=draft.kanji?'「'+draft.kanji+'」のページ':'あたらしいページ';redraw();renderList();scheduleSave()}const font=settings.find(x=>x.id==='udFont');if(font){try{await installFont(font.data)}catch{$('fontStatus').textContent='保存したフォントを読み込めません。設定し直してください。'}}status('かいてみよう');$('ownerLabel').textContent=profileName()+' のページ'}catch{status('保存データを読み込めませんでした')}};
 function putStore(store,values){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');values.forEach(v=>tx.objectStore(store).put(v));tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
 function profileName(){return profiles.find(p=>p.id===profileId)?.name||'辞典'}
 function renderProfiles(){const el=$('profile');el.replaceChildren();for(const p of profiles){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;el.append(o)}el.value=profileId}
-function filtered(){const q=norm($('search').value.trim());return records.filter(r=>r.profileId===profileId&&(!gradeFilter||r.grade===gradeFilter)&&(!unitFilter||r.unit===unitFilter)&&norm(r.kanji+' '+r.meaning+' '+(r.unit||'')+' '+(r.grade||'')).includes(q)).sort((a,b)=>b.updated-a.updated)}
+function filtered(){const q=norm($('search').value.trim());return records.filter(r=>r.profileId===profileId&&(!gradeFilter||r.grade===gradeFilter)&&(!unitFilter||r.unit===unitFilter)&&norm(r.kanji+' '+r.meaning+' '+(r.unit||'')+' '+(r.grade||'')+' '+(r.yomi||'')+' '+(r.example||'')).includes(q)).sort((a,b)=>b.updated-a.updated)}
 function renderTabs(){const mine=records.filter(r=>r.profileId===profileId);for(const [id,field,selected] of [['gradeTabs','grade',gradeFilter],['unitTabs','unit',unitFilter]]){const el=$(id);el.replaceChildren();const values=[...new Set(mine.map(r=>r[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));for(const v of ['',...values]){const b=document.createElement('button');b.textContent=v||'すべて';b.setAttribute('aria-pressed',String(v===selected));b.onclick=()=>{if(field==='grade')gradeFilter=v;else unitFilter=v;renderTabs();renderList()};el.append(b)}}$('units').replaceChildren();[...new Set(mine.map(r=>r.unit).filter(Boolean))].forEach(v=>{const o=document.createElement('option');o.value=v;$('units').append(o)})}
 
 function request(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -193,42 +272,57 @@ function writePages(pages,remove){return new Promise((res,rej)=>{const tx=db.tra
 function status(t,ok){const el=$('status');el.textContent=t;el.classList.toggle('saved',!!ok)}
 function changed(){dirty=true;status('保存しています…');scheduleSave()}
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{savePage(true)},700)}
-async function saveDraft(){if(!db)return;try{await putStore('settings',[{id:'draft',value:{profileId,current,grade:$('grade').value,unit:$('unit').value,kanji:$('kanji').value,meaning:$('meaning').value,strokes:structuredClone(strokes),updated:Date.now()}}])}catch{}}
+async function saveDraft(){if(!db)return;try{await putStore('settings',[{id:'draft',value:{profileId,current,grade:$('grade').value,unit:$('unit').value,kanji:$('kanji').value,meaning:$('meaning').value,yomi:$('yomi').value,example:$('example').value,stamped,sample:sampleFlag,samplePic,strokes:structuredClone(strokes),updated:Date.now()}}])}catch{}}
 async function clearDraft(){if(!db)return;try{await putStore('settings',[{id:'draft',value:null}])}catch{}}
-async function savePage(auto){if(saving){saveAgain=true;return}const kanji=$('kanji').value.trim();if(Array.from(kanji).length!==1){await saveDraft();if(auto)status('漢字を１字入れると、自動で保存します');else{$('kanji').focus();status('漢字を１字入れてください')}return}if(!db){status('保存機能の準備ができていません');return}saving=true;const r={id:current||uid(),profileId,grade:$('grade').value,unit:$('unit').value.trim(),kanji,meaning:$('meaning').value,strokes:structuredClone(strokes),updated:Date.now()};try{await writePages([r]);const i=records.findIndex(x=>x.id===r.id);if(i<0)records.push(r);else records[i]=r;current=r.id;dirty=false;await clearDraft();const now=new Date();status('✓ 自動で保存しました '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0'),true);$('delete').hidden=false;$('pageLabel').textContent='「'+kanji+'」のページ';renderTabs();renderList()}catch{await saveDraft();status('保存できませんでした。データを書き出して保管してください。')}saving=false;if(saveAgain){saveAgain=false;if(dirty)scheduleSave()}}
+async function savePage(auto){if(saving){saveAgain=true;return}const kanji=$('kanji').value.trim();if(Array.from(kanji).length!==1){await saveDraft();if(auto)status('漢字を１字入れると、自動で保存します');else{$('kanji').focus();status('漢字を１字入れてください')}return}if(!db){status('保存機能の準備ができていません');return}saving=true;const r={id:current||uid(),profileId,grade:$('grade').value,unit:$('unit').value.trim(),kanji,meaning:$('meaning').value,yomi:$('yomi').value.trim(),example:$('example').value.trim(),stamped,sample:sampleFlag,samplePic,strokes:structuredClone(strokes),updated:Date.now()};try{await writePages([r]);const i=records.findIndex(x=>x.id===r.id);if(i<0)records.push(r);else records[i]=r;current=r.id;dirty=false;await clearDraft();const now=new Date();status('✓ 自動で保存しました '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0'),true);$('delete').hidden=false;$('pageLabel').textContent='「'+kanji+'」のページ';renderTabs();renderList()}catch{await saveDraft();status('保存できませんでした。データを書き出して保管してください。')}saving=false;if(saveAgain){saveAgain=false;if(dirty)scheduleSave()}}
 async function flushSave(){clearTimeout(saveTimer);if(dirty)await savePage(true)}
 function norm(t){return t.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).toLowerCase()}
-function renderList(){const found=filtered();$('list').replaceChildren();$('count').textContent=found.length+' / '+records.filter(r=>r.profileId===profileId).length+'字';for(const r of found){const b=document.createElement('button');b.className='entry'+(current===r.id?' active':'');const k=document.createElement('b');k.textContent=r.kanji;const t=document.createElement('span');const em=document.createElement('em');em.textContent=[r.grade,r.unit].filter(Boolean).join(' ／ ');t.append(em,document.createTextNode(r.meaning||'意味は これから'));b.append(k,t);b.onclick=()=>{if(document.body.classList.contains('bookMode')){bookId=r.id;renderBook()}else openPage(r)};$('list').append(b)}if(!found.length){const p=document.createElement('div');p.className='empty';p.textContent=($('search').value.trim()||gradeFilter||unitFilter)?'見つかりませんでした。\nことばを変えて、もう一度さがしてみよう。':'まだページがありません。\n「あたらしく作る」から作ろう。';p.style.whiteSpace='pre-line';$('list').append(p)}}
+function renderList(){const found=filtered();$('list').replaceChildren();$('count').textContent=found.length+' / '+records.filter(r=>r.profileId===profileId).length+'字';for(const r of found){const b=document.createElement('button');b.className='entry'+(current===r.id?' active':'');const k=document.createElement('b');k.textContent=r.kanji;const t=document.createElement('span');const em=document.createElement('em');em.textContent=[r.yomi,r.grade,r.unit].filter(Boolean).join(' ／ ')+(r.stamped?'　○':'')+(r.sample?'　見本':'');t.append(em,document.createTextNode(r.meaning||'意味は これから'));b.append(k,t);b.onclick=()=>{if(document.body.classList.contains('bookMode')){bookId=r.id;renderBook()}else openPage(r)};$('list').append(b)}if(!found.length){const p=document.createElement('div');p.className='empty';p.textContent=($('search').value.trim()||gradeFilter||unitFilter)?'見つかりませんでした。\nことばを変えて、もう一度さがしてみよう。':'まだページがありません。\n「あたらしく作る」から作ろう。';p.style.whiteSpace='pre-line';$('list').append(p)}}
 function mayLeave(){return !dirty||Array.from($('kanji').value.trim()).length===1||confirm('漢字が入っていない書きかけがあります。保存せずに移りますか？')}
-async function openPage(r){if(!mayLeave())return;await flushSave();clearTimeout(saveTimer);await clearDraft();current=r?.id||null;$('grade').value=r?.grade||'';$('unit').value=r?.unit||'';$('ownerLabel').textContent=profileName()+' のページ';strokes=structuredClone(r?.strokes||[]);$('kanji').value=r?.kanji||'';$('meaning').value=r?.meaning||'';dirty=false;activeStroke=null;$('delete').hidden=!current;$('pageLabel').textContent=r?'「'+r.kanji+'」のページ':'あたらしいページ';status(r?'保存したページ':'かいてみよう');redraw();renderList()}
+async function openPage(r){if(!mayLeave())return;await flushSave();clearTimeout(saveTimer);await clearDraft();current=r?.id||null;$('grade').value=r?.grade||'';$('unit').value=r?.unit||'';$('ownerLabel').textContent=profileName()+' のページ';strokes=structuredClone(r?.strokes||[]);$('kanji').value=r?.kanji||'';$('meaning').value=r?.meaning||'';$('yomi').value=r?.yomi||'';$('example').value=r?.example||'';stamped=!!r?.stamped;sampleFlag=!!r?.sample;samplePic=r?.samplePic||'';syncStampToggle();dirty=false;activeStroke=null;$('delete').hidden=!current;$('pageLabel').textContent=r?'「'+r.kanji+'」のページ':'あたらしいページ';status(r?'保存したページ':'かいてみよう');redraw();renderList()}
 function redraw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const s of strokes)drawStroke(s);$('artHint').hidden=strokes.length>0}
 function drawStroke(s){ctx.save();ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';const ps=s.points;if(ps.length===1){ctx.beginPath();ctx.arc(ps[0][0],ps[0][1],s.width/2,0,Math.PI*2);ctx.fill()}else{ctx.beginPath();ctx.moveTo(...ps[0]);for(let i=1;i<ps.length;i++)ctx.lineTo(...ps[i]);ctx.stroke()}ctx.restore()}
 function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]}
-canvas.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);activeStroke={color,width:Number($('width').value)*(eraser?4:1),erase:eraser,points:[point(e)]};strokes.push(activeStroke);redraw();changed()};canvas.onpointermove=e=>{if(!activeStroke)return;activeStroke.points.push(point(e));redraw()};function finish(){if(activeStroke){activeStroke=null;changed()}}canvas.onpointerup=finish;canvas.onpointercancel=finish;canvas.oncontextmenu=e=>e.preventDefault();
-$('kanji').oninput=()=>{const cs=Array.from($('kanji').value);if(cs.length>1)$('kanji').value=cs[0];changed()};$('meaning').oninput=changed;$('search').oninput=()=>{const bs=$('bookSearch');if(bs&&bs.value!==$('search').value)bs.value=$('search').value;renderList();if(document.body.classList.contains('bookMode'))renderBook()};$('new').onclick=()=>{setMode('edit');openPage(null)};
+canvas.onpointerdown=e=>{if(e.button!==0)return;sampleFlag=false;e.preventDefault();canvas.setPointerCapture(e.pointerId);activeStroke={color,width:Number($('width').value)*(eraser?4:1),erase:eraser,points:[point(e)]};strokes.push(activeStroke);redraw();changed()};canvas.onpointermove=e=>{if(!activeStroke)return;activeStroke.points.push(point(e));redraw()};function finish(){if(activeStroke){activeStroke=null;changed()}}canvas.onpointerup=finish;canvas.onpointercancel=finish;canvas.oncontextmenu=e=>e.preventDefault();
+$('kanji').oninput=()=>{const cs=Array.from($('kanji').value);if(cs.length>1)$('kanji').value=cs[0];sampleFlag=false;changed()};$('meaning').oninput=()=>{sampleFlag=false;changed()};$('yomi').oninput=()=>{sampleFlag=false;changed()};$('example').oninput=()=>{sampleFlag=false;changed()};$('search').oninput=()=>{const bs=$('bookSearch');if(bs&&bs.value!==$('search').value)bs.value=$('search').value;renderList();if(document.body.classList.contains('bookMode'))renderBook()};$('new').onclick=()=>{setMode('edit');openPage(null)};
 for(const b of document.querySelectorAll('.color'))b.onclick=()=>{color=b.dataset.color;eraser=false;$('eraser').setAttribute('aria-pressed','false');document.querySelectorAll('.color').forEach(x=>x.classList.toggle('selected',x===b))};$('eraser').onclick=()=>{eraser=!eraser;$('eraser').setAttribute('aria-pressed',String(eraser))};$('undo').onclick=()=>{if(strokes.length){strokes.pop();redraw();changed()}};$('clear').onclick=()=>{if(strokes.length&&confirm('絵を全て消しますか？')){strokes=[];redraw();changed()}};
 $('save').onclick=()=>savePage(false);
 $('delete').onclick=async()=>{if(!current||!confirm('このページを削除しますか？'))return;try{await writePages([],current);records=records.filter(r=>r.id!==current);dirty=false;await clearDraft();renderTabs();await openPage(null);status('削除しました')}catch{status('削除できませんでした')}};
 $('export').onclick=async()=>{await flushSave();if(dirty){alert('漢字が入っていない書きかけは、書き出しに入りません。');}const blob=new Blob([JSON.stringify({format:KEY,version:2,profiles,pages:records})],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my漢字じてん_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onclick=()=>{if(mayLeave())$('importfile').click()};
-function validPage(p){return p&&typeof p.id==='string'&&p.id.length<150&&typeof p.kanji==='string'&&Array.from(p.kanji).length===1&&typeof p.meaning==='string'&&p.meaning.length<100000&&Number.isFinite(p.updated)&&(p.profileId===undefined||typeof p.profileId==='string')&&(p.grade===undefined||['','１年','２年','３年','４年','５年','６年','その他'].includes(p.grade))&&(p.unit===undefined||(typeof p.unit==='string'&&p.unit.length<=100))&&Array.isArray(p.strokes)&&p.strokes.every(s=>s&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>0&&s.width<=100&&typeof s.erase==='boolean'&&Array.isArray(s.points)&&s.points.length>0&&s.points.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isFinite(n)&&Math.abs(n)<100000)))}
-$('importfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>30000000)throw Error();const data=JSON.parse(await f.text());if(data.format!==KEY||![1,2].includes(data.version)||!Array.isArray(data.pages)||!data.pages.every(validPage)||new Set(data.pages.map(p=>p.id)).size!==data.pages.length)throw Error();if(!db)throw Error();const pages=data.pages.map(p=>({...p,profileId:p.profileId||'legacy',grade:p.grade||'',unit:p.unit||''}));const importedProfiles=data.version===2?data.profiles:[{id:'legacy',name:'これまでの辞典'}];if(!Array.isArray(importedProfiles)||!importedProfiles.every(p=>p&&typeof p.id==='string'&&p.id.length<150&&typeof p.name==='string'&&p.name.length<=40)||new Set(importedProfiles.map(p=>p.id)).size!==importedProfiles.length||!pages.every(p=>importedProfiles.some(u=>u.id===p.profileId)))throw Error();if(!confirm(pages.length+'字を読み込みます。同じページIDは上書きし、ほかのページは残します。よろしいですか？'))return;await importAll(pages,importedProfiles);for(const p of importedProfiles)if(!profiles.some(x=>x.id===p.id))profiles.push(p);renderProfiles();renderTabs();for(const p of pages){const i=records.findIndex(x=>x.id===p.id);if(i<0)records.push(p);else records[i]=p}dirty=false;await clearDraft();await openPage(null);renderTabs();status(pages.length+'字を読み込みました')}catch{status('読み込めませんでした。書き出した辞典のJSONファイルを選んでください。')}};
+function validPage(p){return p&&typeof p.id==='string'&&p.id.length<150&&typeof p.kanji==='string'&&Array.from(p.kanji).length===1&&typeof p.meaning==='string'&&p.meaning.length<100000&&Number.isFinite(p.updated)&&(p.profileId===undefined||typeof p.profileId==='string')&&(p.grade===undefined||['','１年','２年','３年','４年','５年','６年','その他'].includes(p.grade))&&(p.unit===undefined||(typeof p.unit==='string'&&p.unit.length<=100))&&(p.yomi===undefined||(typeof p.yomi==='string'&&p.yomi.length<=30))&&(p.example===undefined||(typeof p.example==='string'&&p.example.length<=100))&&(p.stamped===undefined||typeof p.stamped==='boolean')&&(p.sample===undefined||typeof p.sample==='boolean')&&(p.samplePic===undefined||(typeof p.samplePic==='string'&&p.samplePic.length<2000000))&&Array.isArray(p.strokes)&&p.strokes.every(s=>s&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>0&&s.width<=100&&typeof s.erase==='boolean'&&Array.isArray(s.points)&&s.points.length>0&&s.points.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isFinite(n)&&Math.abs(n)<100000)))}
+$('importfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>30000000)throw Error();const data=JSON.parse(await f.text());if(data.format!==KEY||![1,2].includes(data.version)||!Array.isArray(data.pages)||!data.pages.every(validPage)||new Set(data.pages.map(p=>p.id)).size!==data.pages.length)throw Error();if(!db)throw Error();const pages=data.pages.map(p=>({...p,profileId:p.profileId||'legacy',grade:p.grade||'',unit:p.unit||'',yomi:p.yomi||'',example:p.example||'',stamped:!!p.stamped,sample:!!p.sample,samplePic:p.samplePic||''}));const importedProfiles=data.version===2?data.profiles:[{id:'legacy',name:'これまでの辞典'}];if(!Array.isArray(importedProfiles)||!importedProfiles.every(p=>p&&typeof p.id==='string'&&p.id.length<150&&typeof p.name==='string'&&p.name.length<=40)||new Set(importedProfiles.map(p=>p.id)).size!==importedProfiles.length||!pages.every(p=>importedProfiles.some(u=>u.id===p.profileId)))throw Error();if(!confirm(pages.length+'字を読み込みます。同じページIDは上書きし、ほかのページは残します。よろしいですか？'))return;await importAll(pages,importedProfiles);for(const p of importedProfiles)if(!profiles.some(x=>x.id===p.id))profiles.push(p);renderProfiles();renderTabs();for(const p of pages){const i=records.findIndex(x=>x.id===p.id);if(i<0)records.push(p);else records[i]=p}dirty=false;await clearDraft();await openPage(null);renderTabs();status(pages.length+'字を読み込みました')}catch{status('読み込めませんでした。書き出した辞典のJSONファイルを選んでください。')}};
 window.addEventListener('beforeunload',e=>{if(dirty){savePage(true);if(Array.from($('kanji').value.trim()).length!==1){e.preventDefault();e.returnValue=''}}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty)savePage(true)});redraw();renderList();
 
 function importAll(pages,users){return new Promise((res,rej)=>{const tx=db.transaction(['pages','profiles'],'readwrite');pages.forEach(p=>tx.objectStore('pages').put(p));users.forEach(p=>{if(!profiles.some(x=>x.id===p.id))tx.objectStore('profiles').put(p)});tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
-$('grade').onchange=changed;$('unit').oninput=changed;
+$('grade').onchange=()=>{sampleFlag=false;changed()};$('unit').oninput=changed;function syncStampToggle(){const b=$('stampToggle');if(b)b.setAttribute('aria-pressed',String(stamped))}$('stampToggle').onclick=()=>{stamped=!stamped;syncStampToggle();changed()};
 $('profile').onchange=async()=>{const id=$('profile').value;if(!mayLeave()){$('profile').value=profileId;return}await flushSave();profileId=id;dirty=false;gradeFilter='';unitFilter='';$('search').value='';renderTabs();await openPage(null);try{await putStore('settings',[{id:'activeProfile',value:profileId}])}catch{status('利用者の選択を保存できませんでした')}};
 $('addProfile').onclick=()=>{if(!db||!mayLeave())return;renaming=false;$('profileName').value='';$('profileDialog').querySelector('h2').textContent='つかう人を追加';$('profileDialog').showModal();$('profileName').focus()};$('cancelProfile').onclick=()=>$('profileDialog').close();
 $('profileForm').onsubmit=async e=>{e.preventDefault();const name=$('profileName').value.trim();if(!name)return;if(profiles.some(p=>p.name===name&&(!renaming||p.id!==profileId))){alert('同じ名前があります。別の名前にしてください。');return}const user={id:renaming?profileId:uid(),name};try{await putStore('profiles',[user]);if(renaming)profiles=profiles.map(p=>p.id===profileId?user:p);else profiles.push(user);profileId=user.id;dirty=false;gradeFilter='';unitFilter='';$('search').value='';renderProfiles();renderTabs();await openPage(null);$('profileDialog').close();await putStore('settings',[{id:'activeProfile',value:profileId}])}catch{status('利用者を保存できませんでした')}};
 async function installFont(data){const face=new FontFace('DictionaryUD',data);await face.load();document.fonts.add(face);$('fontStatus').textContent='設定した教科書体を使用中（この端末）'}
 $('fontButton').onclick=()=>$('fontFile').click();$('fontFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(!db||file.size>30000000)throw Error();const data=await file.arrayBuffer();await installFont(data);await putStore('settings',[{id:'udFont',data}]);status('教科書体をこの端末に設定しました')}catch{status('フォントを設定できませんでした。TTF・OTF・WOFFファイルを選んでください')}};
-async function makePrint(pages){await flushSave();if(dirty){alert('漢字が入っていない書きかけは印刷できません。漢字を１字入れてください。');return}if(!pages.length){status('印刷するページがありません');return}const area=$('printArea');area.replaceChildren();for(const p of pages){const sheet=document.createElement('article');sheet.className='printPage';const title=document.createElement('h1');title.textContent=profileName()+' の漢字じてん';const meta=document.createElement('div');meta.className='printMeta';meta.textContent=[p.grade,p.unit].filter(Boolean).join(' ／ ');const top=document.createElement('div');top.className='printTop';const kanji=document.createElement('div');kanji.className='printKanji';kanji.textContent=p.kanji;const picture=document.createElement('canvas');picture.width=1000;picture.height=720;const pc=picture.getContext('2d');for(const s of p.strokes){pc.save();pc.globalCompositeOperation=s.erase?'destination-out':'source-over';pc.strokeStyle=pc.fillStyle=s.color;pc.lineWidth=s.width;pc.lineJoin=pc.lineCap='round';pc.beginPath();if(s.points.length===1){pc.arc(...s.points[0],s.width/2,0,Math.PI*2);pc.fill()}else{pc.moveTo(...s.points[0]);s.points.slice(1).forEach(a=>pc.lineTo(...a));pc.stroke()}pc.restore()}const img=document.createElement('img');img.className='printArt';img.alt='自分で描いた絵';img.src=picture.toDataURL();top.append(kanji,img);const heading=document.createElement('h2');heading.textContent='いみ';const meaning=document.createElement('div');meaning.className='printMeaning'+(p.meaning.length>300?' long':'');meaning.textContent=p.meaning;sheet.append(title,meta,top,heading,meaning);area.append(sheet)}Promise.all([...area.querySelectorAll('img')].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>window.print()).catch(()=>status('印刷画面を開けませんでした'))}
+async function makePrint(pages){await flushSave();if(dirty){alert('漢字が入っていない書きかけは印刷できません。漢字を１字入れてください。');return}if(!pages.length){status('印刷するページがありません');return}const area=$('printArea');area.replaceChildren();for(const p of pages){const sheet=document.createElement('article');sheet.className='printPage';const title=document.createElement('h1');title.textContent=profileName()+' の漢字じてん';const meta=document.createElement('div');meta.className='printMeta';meta.textContent=[p.yomi,p.grade,p.unit,p.stamped?'○おぼえた':''].filter(Boolean).join(' ／ ');const top=document.createElement('div');top.className='printTop';const kanji=document.createElement('div');kanji.className='printKanji';kanji.textContent=p.kanji;const picture=document.createElement('canvas');picture.width=1000;picture.height=720;const pc=picture.getContext('2d');for(const s of p.strokes){pc.save();pc.globalCompositeOperation=s.erase?'destination-out':'source-over';pc.strokeStyle=pc.fillStyle=s.color;pc.lineWidth=s.width;pc.lineJoin=pc.lineCap='round';pc.beginPath();if(s.points.length===1){pc.arc(...s.points[0],s.width/2,0,Math.PI*2);pc.fill()}else{pc.moveTo(...s.points[0]);s.points.slice(1).forEach(a=>pc.lineTo(...a));pc.stroke()}pc.restore()}const img=document.createElement('img');img.className='printArt';img.alt='自分で描いた絵';img.src=(p.samplePic&&!(p.strokes&&p.strokes.length))?p.samplePic:picture.toDataURL();top.append(kanji,img);const heading=document.createElement('h2');heading.textContent='いみ';const meaning=document.createElement('div');meaning.className='printMeaning'+(p.meaning.length>300?' long':'');meaning.textContent=p.meaning+(p.example?'\n\nつかいかた：'+p.example:'');sheet.append(title,meta,top,heading,meaning);area.append(sheet)}Promise.all([...area.querySelectorAll('img')].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>window.print()).catch(()=>status('印刷画面を開けませんでした'))}
 $('printCurrent').onclick=()=>makePrint(records.filter(p=>p.id===current&&p.profileId===profileId));$('printList').onclick=()=>makePrint(filtered());
 
 $('renameProfile').onclick=()=>{if(!db||!mayLeave())return;renaming=true;$('profileName').value=profileName();$('profileDialog').querySelector('h2').textContent='名前を変更';$('profileDialog').showModal();$('profileName').focus()};
 
 /* ===== v2: theme / font / book view ===== */
 let bookId=null;
+function svgScene(inner){return "data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380"><rect width="600" height="380" fill="#fffdf6"/>'+inner+'</svg>');}
+const SAMPLE_PAGES=[
+ {kanji:"山",yomi:"やま",grade:"１年",meaning:"地面が たかく もりあがった ところ。のぼると、とおくまで 見える。",example:"山に のぼる",
+  pic:svgScene('<circle cx="490" cy="80" r="42" fill="#f6c453"/><path d="M40 330 L230 110 L330 230 L420 140 L570 330 Z" fill="#7fae7a"/><path d="M230 110 L268 152 L244 166 L230 150 L214 166 L196 150 Z" fill="#ffffff"/><path d="M420 140 L448 172 L428 182 L418 168 L404 180 L392 168 Z" fill="#ffffff"/>')},
+ {kanji:"川",yomi:"かわ",grade:"１年",meaning:"水が ながれて いく ところ。さかなも いる。",example:"川で あそぶ",
+  pic:svgScene('<path d="M0 90 Q150 40 300 90 T600 90 L600 380 L0 380 Z" fill="#bfe0ee"/><path d="M0 160 Q150 110 300 160 T600 160" stroke="#5b9bc4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M0 250 Q150 200 300 250 T600 250" stroke="#5b9bc4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M180 300 q40 -34 84 0 q-44 34 -84 0" fill="#f2a65a"/><circle cx="238" cy="296" r="5" fill="#333"/>')},
+ {kanji:"森",yomi:"もり",grade:"１年",meaning:"木が たくさん あつまった ところ。鳥の こえが きこえる。",example:"森の なか",
+  pic:svgScene('<g><rect x="118" y="240" width="22" height="90" fill="#8a5a3b"/><circle cx="129" cy="190" r="78" fill="#5d9463"/></g><g><rect x="288" y="210" width="26" height="120" fill="#8a5a3b"/><circle cx="301" cy="150" r="92" fill="#4c8552"/></g><g><rect x="458" y="240" width="22" height="90" fill="#8a5a3b"/><circle cx="469" cy="190" r="78" fill="#6fa877"/></g><rect y="330" width="600" height="50" fill="#cfe3bd"/>')},
+ {kanji:"雨",yomi:"あめ",grade:"１年",meaning:"空から 水の つぶが おちて くる こと。かさを さす。",example:"雨が ふる",
+  pic:svgScene('<ellipse cx="300" cy="105" rx="170" ry="62" fill="#aebfd0"/><ellipse cx="200" cy="125" rx="110" ry="48" fill="#c3d2e0"/><g stroke="#5b9bc4" stroke-width="9" stroke-linecap="round"><path d="M170 210 l-18 44"/><path d="M260 220 l-18 44"/><path d="M350 210 l-18 44"/><path d="M440 220 l-18 44"/><path d="M215 290 l-18 44"/><path d="M305 300 l-18 44"/><path d="M395 290 l-18 44"/></g>')},
+ {kanji:"花",yomi:"はな",grade:"１年",meaning:"植物の、色が ついて きれいに さく ところ。",example:"花が さく",
+  pic:svgScene('<path d="M300 360 C300 290 296 250 300 210" stroke="#5d9463" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M300 300 q-70 -6 -88 -58 q62 -4 88 58" fill="#7fae7a"/><g fill="#f2a7bb"><circle cx="300" cy="96" r="46"/><circle cx="226" cy="146" r="46"/><circle cx="374" cy="146" r="46"/><circle cx="252" cy="212" r="46"/><circle cx="348" cy="212" r="46"/></g><circle cx="300" cy="158" r="38" fill="#f6c453"/>')},
+ {kanji:"空",yomi:"そら",grade:"１年",meaning:"頭の 上に ひろがる ところ。雲が うかんで いる。",example:"青い 空",
+  pic:svgScene('<rect width="600" height="380" fill="#cfe9f7"/><circle cx="100" cy="84" r="44" fill="#f6c453"/><g fill="#ffffff"><ellipse cx="330" cy="130" rx="120" ry="44"/><ellipse cx="420" cy="105" rx="86" ry="40"/><ellipse cx="180" cy="250" rx="100" ry="38"/><ellipse cx="460" cy="280" rx="110" ry="40"/></g>')},
+];
 const THEMES=['paper','stationery','library'];
 function applyTheme(t){if(!THEMES.includes(t))t='paper';document.documentElement.dataset.theme=t;const s=$('themeSelect');if(s)s.value=t;try{localStorage.setItem('watashi-kanji-theme',t)}catch(e){}}
 $('themeSelect').onchange=async()=>{applyTheme($('themeSelect').value);if(db)try{await putStore('settings',[{id:'theme',value:document.documentElement.dataset.theme}])}catch(e){}};
@@ -245,7 +339,10 @@ try{applyFont(localStorage.getItem('watashi-kanji-font')||'kyokasho')}catch(e){a
 (function waitDb(n){if(db){request(db.transaction('settings').objectStore('settings').getAll()).then(ss=>{const t=ss.find(x=>x.id==='theme')?.value;if(t&&!localStorage.getItem('watashi-kanji-theme'))applyTheme(t);const f=ss.find(x=>x.id==='fontChoice')?.value;if(f&&!localStorage.getItem('watashi-kanji-font'))applyFont(f)}).catch(()=>{})}else if(n<40)setTimeout(()=>waitDb(n+1),250)})(0);
 
 const GRADE_ORDER={'１年':1,'２年':2,'３年':3,'４年':4,'５年':5,'６年':6,'その他':7,'':8};
-function bookPages(){return filtered().slice().sort((a,b)=>(GRADE_ORDER[a.grade||'']-GRADE_ORDER[b.grade||''])||a.kanji.localeCompare(b.kanji,'ja')||b.updated-a.updated)}
+const ROWS=[['あ','あいうえお'],['か','かきくけこがぎぐげご'],['さ','さしすせそざじずぜぞ'],['た','たちつてとだぢづでど'],['な','なにぬねの'],['は','はひふへほばびぶべぼぱぴぷぺぽ'],['ま','まみむめも'],['や','やゆよ'],['ら','らりるれろ'],['わ','わをん']];
+let stampFilter='';
+function rowOf(r){const y=norm(r.yomi||'').replace(/[^ぁ-ん]/g,'');if(!y)return 'そのほか';const head=y[0].replace(/[ぁぃぅぇぉっゃゅょゎ]/g,c=>({'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ'}[c]));for(const [n,chars] of ROWS)if(chars.includes(head))return n;return 'そのほか'}
+function bookPages(){const order={};ROWS.forEach(([n],i)=>order[n]=i);order['そのほか']=99;return filtered().filter(r=>!stampFilter||(stampFilter==='done'?r.stamped:!r.stamped)).slice().sort((a,b)=>(order[rowOf(a)]-order[rowOf(b)])||norm(a.yomi||'').localeCompare(norm(b.yomi||''),'ja')||(GRADE_ORDER[a.grade||'']-GRADE_ORDER[b.grade||''])||a.kanji.localeCompare(b.kanji,'ja'))}
 function bookIndex(pages){let i=pages.findIndex(p=>p.id===bookId);if(i<0)i=pages.findIndex(p=>p.id===current);if(i<0)i=0;return i}
 function renderBook(dir){
   const pages=bookPages(),spread=$('bookSpread');
@@ -258,40 +355,76 @@ function renderBook(dir){
     d.textContent=($('search').value.trim()||gradeFilter||unitFilter)?'見つかりませんでした。\nことばを変えて、もう一度さがしてみよう。':'まだページがありません。\n「作る」で最初の1ページを作ろう。';
     d.style.whiteSpace='pre-line';spread.append(d);
     $('pageNum').textContent='0 / 0 ページ';$('prevPage').disabled=$('nextPage').disabled=true;$('editThis').disabled=true;
-    renderIndex(pages,-1);return;
+    renderRowTabs(pages,-1);renderIndex(pages,-1);return;
   }
   const i=bookIndex(pages),p=pages[i];bookId=p.id;
   const left=document.createElement('div');left.className='bookPage left';
-  const meta=document.createElement('div');meta.className='bookMeta';meta.textContent=[p.grade,p.unit].filter(Boolean).join(' ／ ')||'しるしは まだ';
+  if(p.sample){const rib=document.createElement('div');rib.className='sampleRibbon';rib.textContent='見本';left.append(rib)}
+  if(p.grade){const seal=document.createElement('div');seal.className='gradeSeal';seal.textContent=p.grade;left.append(seal)}
+  const yomi=document.createElement('div');yomi.className='bookYomi';yomi.textContent=p.yomi||'';
   const k=document.createElement('div');k.className='bookKanji';k.textContent=p.kanji;
-  const owner=document.createElement('div');owner.className='bookMeta';owner.textContent=profileName()+' の漢字じてん';
-  left.append(meta,k,owner);
+  const meta=document.createElement('div');meta.className='bookMeta';meta.textContent=[p.unit,profileName()+' の漢字じてん'].filter(Boolean).join(' ／ ');
+  left.append(yomi,k,meta);
+  if(p.stamped){const st=document.createElement('div');st.className='stampMark';st.innerHTML='<b>○</b><span>おぼえた</span>';left.append(st)}
+  const la=document.createElement('div');la.className='bookActions';
+  const stampBtn=document.createElement('button');stampBtn.textContent=p.stamped?'印を けす':'○ おぼえた印を おす';
+  stampBtn.onclick=async()=>{p.stamped=!p.stamped;p.updated=Date.now();try{await writePages([p])}catch(e){}if(current===p.id){stamped=p.stamped;syncStampToggle()}renderBook();renderList()};
+  la.append(stampBtn);left.append(la);
   const right=document.createElement('div');right.className='bookPage right';
   const cv=document.createElement('canvas');cv.width=1000;cv.height=720;const cx=cv.getContext('2d');
   for(const s of p.strokes||[]){cx.save();cx.globalCompositeOperation=s.erase?'destination-out':'source-over';cx.strokeStyle=cx.fillStyle=s.color;cx.lineWidth=s.width;cx.lineJoin=cx.lineCap='round';cx.beginPath();if(s.points.length===1){cx.arc(s.points[0][0],s.points[0][1],s.width/2,0,Math.PI*2);cx.fill()}else{cx.moveTo(s.points[0][0],s.points[0][1]);s.points.slice(1).forEach(a=>cx.lineTo(a[0],a[1]));cx.stroke()}cx.restore()}
   const img=document.createElement('img');img.className='bookArt';img.alt='自分で描いた絵';img.src=cv.toDataURL();
+  if(p.samplePic&&!(p.strokes&&p.strokes.length))img.src=p.samplePic;
   const mean=document.createElement('div');mean.className='bookMeaning'+(p.meaning?'':' empty');mean.textContent=p.meaning||'意味は これから書こう。';
   right.append(img,mean);
+  if(p.example){const ex=document.createElement('div');ex.className='bookExample';ex.append(document.createTextNode('つかいかた：'));const b=document.createElement('b');b.textContent=p.example;ex.append(b);right.append(ex)}
+  const ra=document.createElement('div');ra.className='bookActions';
+  const yetBtn=document.createElement('button');yetBtn.textContent='つぎの まだの字へ';yetBtn.onclick=()=>nextYet(p.id);
+  ra.append(yetBtn);right.append(ra);
   spread.append(left,right);
   $('pageNum').textContent=(i+1)+' / '+pages.length+' ページ';
   $('prevPage').disabled=i<=0;$('nextPage').disabled=i>=pages.length-1;$('editThis').disabled=false;
   $('pageLabel').textContent='「'+p.kanji+'」のページ';
-  renderIndex(pages,i);renderListActive();
+  renderRowTabs(pages,i);renderIndex(pages,i);renderListActive();
 }
 function renderListActive(){document.querySelectorAll('#list .entry').forEach((el,idx)=>{const f=filtered()[idx];if(f)el.classList.toggle('active',f.id===bookId)})}
+function renderRowTabs(pages,cur){
+  const nav=$('rowTabs');nav.replaceChildren();
+  const present=new Set(pages.map(rowOf));
+  const names=ROWS.map(([n])=>n).concat(present.has('そのほか')?['そのほか']:[]).filter(n=>present.has(n));
+  for(const n of names){const b=document.createElement('button');b.textContent=n==='そのほか'?'他':n;b.title=n+'行へ';
+    if(cur>=0&&rowOf(pages[cur])===n)b.className='here';
+    b.onclick=()=>{const f=pages.find(x=>rowOf(x)===n);if(f){bookId=f.id;renderBook(pages.indexOf(f)>cur?1:-1)}};
+    nav.append(b)}
+}
 function renderIndex(pages,cur){
   const panel=$('indexPanel');panel.replaceChildren();
-  if(!pages.length){panel.textContent='見出し字はまだありません。';return}
-  let lastGrade=null,chips=null;
+  if(!pages.length){panel.textContent='じびきに載る字はまだありません。';return}
+  let lastRow=null;
   pages.forEach((p,i)=>{
-    const g=p.grade||'学年のしるしなし';
-    if(g!==lastGrade){lastGrade=g;const h=document.createElement('h3');h.textContent=g;panel.append(h);chips=document.createElement('div');chips.className='indexChips';panel.append(chips)}
-    const b=document.createElement('button');b.textContent=p.kanji;b.title=p.kanji+(p.unit?'（'+p.unit+'）':'');
-    if(i===cur)b.className='current';
+    const r=rowOf(p);
+    if(r!==lastRow){lastRow=r;const h=document.createElement('h3');h.textContent=r==='そのほか'?'そのほか（よみかた未入力など）':r+'行';panel.append(h)}
+    const b=document.createElement('button');b.className='indexRow'+(i===cur?' current':'');
+    const dot=document.createElement('span');dot.className='dot';dot.textContent=p.stamped?'○':'';
+    const k=document.createElement('span');k.className='k';k.textContent=p.kanji;
+    const y=document.createElement('span');y.className='y';y.textContent=p.yomi||'';
+    const m=document.createElement('span');m.className='m';m.textContent=p.meaning||'意味は これから';
+    const g=document.createElement('span');g.className='g';g.textContent=[p.grade,p.unit,p.sample?'見本':''].filter(Boolean).join(' ／ ');
+    b.append(dot,k,y,m,g);
     b.onclick=()=>{bookId=p.id;renderBook(i>cur?1:-1)};
-    chips.append(b);
+    panel.append(b);
   });
 }
+function nextYet(exceptId){
+  const mine=records.filter(r=>r.profileId===profileId);
+  const rest=mine.filter(r=>!r.stamped&&r.id!==exceptId);
+  if(!rest.length){status(mine.length?'ぜんぶ おぼえたね！':'まだページがありません');return}
+  const pick=rest[Math.floor(Math.random()*rest.length)];
+  bookId=pick.id;stampFilter='';syncStampChips();$('search').value='';$('bookSearch').value='';gradeFilter='';unitFilter='';renderTabs();renderList();
+  setMode('book');
+}
+function syncStampChips(){document.querySelectorAll('.stampChips button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.stamp===stampFilter)))}
+document.querySelectorAll('.stampChips button').forEach(b=>b.onclick=()=>{stampFilter=b.dataset.stamp;syncStampChips();renderBook()});
 function flip(d){const pages=bookPages();if(!pages.length)return;const i=bookIndex(pages)+d;if(i<0||i>=pages.length)return;bookId=pages[i].id;renderBook(d)}
 $('prevPage').onclick=()=>flip(-1);
 $('nextPage').onclick=()=>flip(1);
@@ -307,15 +440,61 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')flip(1);else if(e.key==='ArrowLeft')flip(-1);
 });
 async function setMode(m){
-  const book=m==='book';
-  if(book){await flushSave();if(!bookId)bookId=current}
-  document.body.classList.toggle('bookMode',book);
-  $('modeEdit').setAttribute('aria-pressed',String(!book));
-  $('modeBook').setAttribute('aria-pressed',String(book));
-  if(book)renderBook();else renderList();
+  if(m!=='edit')await flushSave();
+  if(m==='book'&&!bookId)bookId=current;
+  document.body.classList.toggle('bookMode',m==='book');
+  document.body.classList.toggle('coverMode',m==='cover');
+  $('modeCover').setAttribute('aria-pressed',String(m==='cover'));
+  $('modeEdit').setAttribute('aria-pressed',String(m==='edit'));
+  $('modeBook').setAttribute('aria-pressed',String(m==='book'));
+  if(m==='book')renderBook();else if(m==='cover')renderCover();else renderList();
 }
+$('modeCover').onclick=()=>setMode('cover');
 $('modeEdit').onclick=()=>setMode('edit');
 $('modeBook').onclick=()=>setMode('book');
+function renderCover(){
+  const mine=records.filter(r=>r.profileId===profileId);
+  $('statPages').textContent=mine.length;
+  $('statStamps').textContent=mine.filter(r=>r.stamped).length;
+  $('ownerName').value=profileName()==='これまでの辞典'?'':profileName();
+  $('removeSamplesBtn').hidden=!mine.some(r=>r.sample);
+  $('addSamplesBtn').hidden=mine.some(r=>r.sample);
+}
+$('openBookBtn').onclick=()=>setMode('book');
+$('openIndexBtn').onclick=async()=>{await setMode('book');const p=$('indexPanel');if(!p.classList.contains('open'))$('indexToggle').click()};
+$('nextYetBtn').onclick=()=>nextYet(bookId);
+$('ownerName').onchange=async()=>{
+  const name=$('ownerName').value.trim();if(!name||name===profileName())return;
+  if(profiles.some(p=>p.name===name&&p.id!==profileId)){alert('同じ名前があります。別の名前にしてください。');renderCover();return}
+  const user={id:profileId,name};
+  try{await putStore('profiles',[user]);profiles=profiles.map(p=>p.id===profileId?user:p);renderProfiles();$('ownerLabel').textContent=name+' のページ';status('表紙の名前を変えました')}catch(e){status('名前を保存できませんでした')}
+};
+async function addSamples(){
+  const now=Date.now();
+  const pages=SAMPLE_PAGES.map((x,i)=>({id:uid(),profileId,grade:x.grade,unit:'',kanji:x.kanji,meaning:x.meaning,yomi:x.yomi,example:x.example,stamped:false,sample:true,samplePic:x.pic,strokes:[],updated:now+i}));
+  await writePages(pages);records.push(...pages);renderTabs();renderList();renderCover();
+  status('見本のページを入れました');
+}
+$('addSamplesBtn').onclick=()=>addSamples().catch(()=>status('見本を入れられませんでした'));
+$('removeSamplesBtn').onclick=async()=>{
+  if(!confirm('見本のページを全部消しますか？（自分のページは残ります）'))return;
+  const mine=records.filter(r=>r.profileId===profileId&&r.sample);
+  try{for(const r of mine)await writePages([],r.id);records=records.filter(r=>!mine.includes(r));
+    if(mine.some(r=>r.id===bookId))bookId=null;if(mine.some(r=>r.id===current)){current=null;await openPage(null)}
+    renderTabs();renderList();renderCover();status('見本のページを消しました')}catch(e){status('消せませんでした')}
+};
+/* first run for a profile with no pages: seed samples once */
+(function seedSamples(n){
+  if(db&&profiles.length){
+    const mine=records.filter(r=>r.profileId===profileId);
+    request(db.transaction('settings').objectStore('settings').get('samplesSeeded-'+profileId)).then(async rec=>{
+      if(!rec&&!mine.length){await addSamples();await putStore('settings',[{id:'samplesSeeded-'+profileId,value:true}]);setMode('cover')}
+    }).catch(()=>{});
+  }else if(n<40)setTimeout(()=>seedSamples(n+1),250);
+})(0);
+/* start on the cover (unless a draft was restored into the editor) */
+setTimeout(()=>{if(!dirty)setMode('cover')},900);
+
 /* keep book in sync after saves / profile switches (renderList is called there) */
 const _renderList=renderList;
 renderList=function(){_renderList();if(document.body.classList.contains('bookMode'))renderBook()};
