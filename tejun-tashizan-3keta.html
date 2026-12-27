@@ -26,9 +26,10 @@
   .howto h2{margin:0 0 8px;font-size:1.05rem}
   .howto p{margin:6px 0}
   .status{min-height:1.6em;text-align:center;color:var(--teal-dark);font-weight:700;margin:4px 0 0}
-  .links{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .links a{color:var(--teal-dark);font-weight:800}
-  .home{position:fixed;right:16px;bottom:16px;z-index:10;display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;background:#fff;color:var(--teal-dark);border:2px solid var(--teal-dark);border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(15,94,107,.22)}
+  .backnav{position:fixed;left:12px;right:12px;bottom:14px;z-index:10;display:flex;gap:10px;justify-content:center;pointer-events:none}
+  .backnav a{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 18px;background:#fff;color:var(--teal-dark);border:2px solid var(--teal-dark);border-radius:999px;font-size:1.02rem;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(15,94,107,.22);white-space:nowrap}
+  .backnav a:active{background:var(--cream)}
+  @media (max-width:480px){.backnav a{flex:1;padding:12px 8px}}
 </style>
 </head>
 <body>
@@ -54,11 +55,11 @@
     <p>はがきサイズ（横148mm×縦100mm）のページです。はがきサイズの用紙に横向き・実寸（100%）で印刷してください。A4用紙の場合は「実際のサイズ（100%）」を選ぶと、はがきサイズのまま印刷できます。</p>
   </div>
 
-  <div class="links">
-    <a href="tejun-cards.html">手順カード一覧にもどる</a>
-  </div>
 </div>
-<a class="home" href="https://icoaplus.github.io/materials/">ホームにもどる</a>
+<nav class="backnav" aria-label="もどる">
+  <a href="tejun-cards.html">← 一覧にもどる</a>
+  <a href="https://icoaplus.github.io/materials/">ホームにもどる</a>
+</nav>
 <script>
 var PDF_NAME = "tejun-tashizan-3keta.pdf";
 var PDF_TITLE = "たし算（3けた）";
