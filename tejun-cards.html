@@ -66,6 +66,38 @@
   .print li{margin:6px 0}
   .print strong{color:var(--teal-dark)}
 
+
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  section{scroll-margin-top:212px}
+  .sec-mul h2{background:#d9f1ec}
+  .topnav{
+    position:sticky;top:10px;z-index:9;margin-top:18px;
+    background:rgba(255,253,248,.97);border:2px solid var(--line);border-radius:22px;
+    padding:12px;box-shadow:0 10px 24px rgba(53,73,94,.12);
+  }
+  .nav-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .navbtn{
+    display:flex;align-items:center;justify-content:center;min-height:52px;
+    padding:8px 4px;border:2px solid var(--line);border-radius:16px;
+    color:var(--ink);text-decoration:none;font-size:1.08rem;font-weight:800;
+    letter-spacing:.04em;text-align:center;
+  }
+  .nav-add{background:var(--sky)} .nav-sub{background:var(--pink)}
+  .nav-mul{background:#d9f1ec} .nav-div{background:var(--yellow)}
+  .navbtn:hover,.navbtn:focus-visible{border-color:var(--sky-deep);outline:none}
+  .type-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .type-label{flex:0 0 auto;font-weight:800;color:var(--teal-dark);font-size:.95rem}
+  .typebtn{
+    flex:1 1 0;font:inherit;cursor:pointer;min-height:48px;padding:8px 4px;
+    border:2px solid var(--teal-dark);border-radius:999px;background:#fff;
+    color:var(--teal-dark);font-size:.98rem;font-weight:800;
+  }
+  .typebtn[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+  .typebtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .type-note{margin:8px 2px 0;color:var(--muted);font-size:.88rem;line-height:1.6}
+  body[data-type-filter="ichidoni"] .type-junbanni{display:none}
+  body[data-type-filter="junbanni"] .type-ichidoni{display:none}
   .zipbox{
     margin-top:26px;background:var(--paper);border:2px solid var(--line);
     border-radius:24px;padding:22px 26px;box-shadow:0 8px 20px rgba(53,73,94,.08);
@@ -93,6 +125,10 @@
     .wrap{padding:18px 12px 104px}
     header{padding:22px 16px 18px;border-radius:22px}
     .print{padding:18px}
+    .topnav{top:6px;padding:10px;border-radius:18px}
+    .navbtn{min-height:50px;font-size:1rem}
+    .typebtn{font-size:.92rem}
+    section{scroll-margin-top:228px}
   }
 </style>
 </head>
@@ -105,6 +141,23 @@
   </header>
 
 
+
+  <nav class="topnav" aria-label="手順カードの案内">
+    <div class="nav-row">
+      <a class="navbtn nav-add" href="#tashizan">たし算</a>
+      <a class="navbtn nav-sub" href="#hikizan">ひき算</a>
+      <a class="navbtn nav-mul" href="#kakezan">かけ算</a>
+      <a class="navbtn nav-div" href="#warizan">わり算</a>
+    </div>
+    <div class="type-row" role="group" aria-label="見るタイプ">
+      <span class="type-label">タイプ</span>
+      <button type="button" class="typebtn" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" class="typebtn" data-filter="ichidoni" aria-pressed="false">一度に見る</button>
+      <button type="button" class="typebtn" data-filter="junbanni" aria-pressed="false">順番に見る</button>
+    </div>
+    <p class="type-note" id="typeNote">一度に／順番にを選ぶと、ひき算・かけ算がそのタイプだけになります。たし算・わり算・小数の筆算はそのまま出ます。</p>
+  </nav>
+
   <div class="zipbox">
     <h2>まとめてダウンロード</h2>
     <p>手順カード21件のPDFを、ZIPファイル（約25MB）にまとめて保存できます。iPhone・iPadでは、共有画面から「ファイルに保存」を選んでください。</p>
@@ -112,7 +165,7 @@
     <p class="zipstatus" id="zipStatus" role="status"></p>
   </div>
 
-  <section class="sec-add">
+  <section class="sec-add" id="tashizan">
     <h2>たし算</h2>
     <div class="grid">
       <a class="card" href="tejun-tashizan-nashi.html?v=2" target="_blank" rel="noopener">
@@ -136,11 +189,11 @@
     </div>
   </section>
 
-  <section class="sec-sub">
+  <section class="sec-sub" id="hikizan">
     <h2>ひき算</h2>
-    <h3 class="subhead">一度に</h3>
-    <p class="subspec">一度に見るタイプです。計算が終わった状態に説明が付いています。</p>
-    <div class="grid">
+    <h3 class="subhead type-ichidoni">一度に</h3>
+    <p class="subspec type-ichidoni">一度に見るタイプです。計算が終わった状態に説明が付いています。</p>
+    <div class="grid type-ichidoni">
       <a class="card" href="tejun-hikizan-doujini-nashi-21.html?v=4" target="_blank" rel="noopener">
         <span class="badge">はがきサイズ・1ページ</span>
         <span class="name">くりさがりなし・2けたと1けた</span>
@@ -166,9 +219,9 @@
         <span class="open">開く・保存する</span>
       </a>
     </div>
-    <h3 class="subhead">順番に</h3>
-    <p class="subspec">順番に見るタイプです。一の位・十の位・こたえと、段階ごとに進みます。</p>
-    <div class="grid">
+    <h3 class="subhead type-junbanni">順番に</h3>
+    <p class="subspec type-junbanni">順番に見るタイプです。一の位・十の位・こたえと、段階ごとに進みます。</p>
+    <div class="grid type-junbanni">
       <a class="card" href="tejun-hikizan-junbanni-nashi-21.html?v=4" target="_blank" rel="noopener">
         <span class="badge">はがきサイズ・1ページ</span>
         <span class="name">くりさがりなし・2けたと1けた</span>
@@ -196,11 +249,11 @@
     </div>
   </section>
 
-  <section class="sec-mul">
+  <section class="sec-mul" id="kakezan">
     <h2>かけ算</h2>
-    <h3 class="subhead">一度に</h3>
-    <p class="subspec">一度に見るタイプです。計算が終わった状態に説明が付いています。</p>
-    <div class="grid">
+    <h3 class="subhead type-ichidoni">一度に</h3>
+    <p class="subspec type-ichidoni">一度に見るタイプです。計算が終わった状態に説明が付いています。</p>
+    <div class="grid type-ichidoni">
       <a class="card" href="tejun-kakezan-ichidoni-21-ichi.html" target="_blank" rel="noopener">
         <span class="badge">はがきサイズ・1ページ</span>
         <span class="name">2けたと1けた（一の位くりあがり）</span>
@@ -226,9 +279,9 @@
         <span class="open">開く・保存する</span>
       </a>
     </div>
-    <h3 class="subhead">順番に</h3>
-    <p class="subspec">順番に見るタイプです。段階ごとに進みます。</p>
-    <div class="grid">
+    <h3 class="subhead type-junbanni">順番に</h3>
+    <p class="subspec type-junbanni">順番に見るタイプです。段階ごとに進みます。</p>
+    <div class="grid type-junbanni">
       <a class="card" href="tejun-kakezan-junbanni-21-ichi.html" target="_blank" rel="noopener">
         <span class="badge">はがきサイズ・1ページ</span>
         <span class="name">2けたと1けた（一の位くりあがり）</span>
@@ -265,7 +318,7 @@
     </div>
   </section>
 
-  <section class="sec-div">
+  <section class="sec-div" id="warizan">
     <h2>わり算</h2>
     <div class="grid">
       <a class="card" href="tejun-warizan.html?v=2" target="_blank" rel="noopener">
@@ -440,6 +493,28 @@
     }).catch(function () {
       btn.disabled = false;
       statusEl.textContent = "ZIPの準備に失敗しました。通信環境を確認して、もう一度押してください。";
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var note = document.getElementById("typeNote");
+  var notes = {
+    all: "一度に／順番にを選ぶと、ひき算・かけ算がそのタイプだけになります。たし算・わり算・小数の筆算はそのまま出ます。",
+    ichidoni: "一度に見るタイプだけ出しています。たし算・わり算・小数の筆算はそのまま出ます。",
+    junbanni: "順番に見るタイプだけ出しています。たし算・わり算・小数の筆算はそのまま出ます。"
+  };
+  var btns = document.querySelectorAll(".typebtn");
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      document.body.setAttribute("data-type-filter", f);
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      if (note && notes[f]) note.textContent = notes[f];
     });
   });
 })();
