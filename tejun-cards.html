@@ -35,6 +35,8 @@
     font-size:1.15rem;font-weight:800;letter-spacing:.06em;
   }
   .sec-add h2{background:var(--sky)} .sec-sub h2{background:var(--pink)} .sec-div h2{background:var(--yellow)}
+  .subhead{margin:18px 0 4px;font-size:1.05rem;font-weight:800;color:var(--teal-dark)}
+  .subspec{margin:0 0 12px;color:var(--muted);font-size:.95rem;line-height:1.7}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
   .card{
     display:flex;flex-direction:column;gap:10px;background:var(--paper);
@@ -105,8 +107,8 @@
 
   <div class="zipbox">
     <h2>まとめてダウンロード</h2>
-    <p>手順カード6件のPDFを、ZIPファイル（約11MB）にまとめて保存できます。iPhone・iPadでは、共有画面から「ファイルに保存」を選んでください。</p>
-    <button id="zipBtn" type="button">6件まとめてダウンロード（ZIP）</button>
+    <p>手順カード12件のPDFを、ZIPファイル（約24MB）にまとめて保存できます。iPhone・iPadでは、共有画面から「ファイルに保存」を選んでください。</p>
+    <button id="zipBtn" type="button">12件まとめてダウンロード（ZIP）</button>
     <p class="zipstatus" id="zipStatus" role="status"></p>
   </div>
 
@@ -136,17 +138,59 @@
 
   <section class="sec-sub">
     <h2>ひき算</h2>
+    <h3 class="subhead">同時に</h3>
+    <p class="subspec">全体を見ながら進める手順です。</p>
     <div class="grid">
-      <a class="card" href="tejun-hikizan-douji.html?v=2" target="_blank" rel="noopener">
-        <span class="badge">A4に4枚・1ページ</span>
-        <span class="name">ひき算（同時処理）手順カード4枚</span>
-        <span class="spec">くり下がりなし／あり、それぞれ2けたと1けた・2けたと2けたの4枚です。</span>
+      <a class="card" href="tejun-hikizan-doujini-nashi-21.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりなし・2けたと1けた</span>
+        <span class="spec">2けたと1けたの筆算。くり下がりのない計算を、全体を見ながら進める手順です。</span>
         <span class="open">開く・保存する</span>
       </a>
-      <a class="card" href="tejun-hikizan-keiji.html?v=2" target="_blank" rel="noopener">
-        <span class="badge">A4に4枚・1ページ</span>
-        <span class="name">ひき算（継次処理）手順カード4枚</span>
-        <span class="spec">一の位・十の位・こたえと、順番に進める手順の4枚です。</span>
+      <a class="card" href="tejun-hikizan-doujini-nashi-22.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりなし・2けたと2けた</span>
+        <span class="spec">2けたと2けたの筆算。くり下がりのない計算を、全体を見ながら進める手順です。</span>
+        <span class="open">開く・保存する</span>
+      </a>
+      <a class="card" href="tejun-hikizan-doujini-ari-21.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりあり・2けたと1けた</span>
+        <span class="spec">2けたと1けたの筆算。くり下がりのある計算を、全体を見ながら進める手順です。</span>
+        <span class="open">開く・保存する</span>
+      </a>
+      <a class="card" href="tejun-hikizan-doujini-ari-22.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりあり・2けたと2けた</span>
+        <span class="spec">2けたと2けたの筆算。くり下がりのある計算を、全体を見ながら進める手順です。</span>
+        <span class="open">開く・保存する</span>
+      </a>
+    </div>
+    <h3 class="subhead">順番に</h3>
+    <p class="subspec">一の位・十の位・こたえと、順番に進める手順です。</p>
+    <div class="grid">
+      <a class="card" href="tejun-hikizan-junbanni-nashi-21.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりなし・2けたと1けた</span>
+        <span class="spec">2けたと1けたの筆算。くり下がりのない計算を、一の位・十の位・こたえと、順番に進める手順です。</span>
+        <span class="open">開く・保存する</span>
+      </a>
+      <a class="card" href="tejun-hikizan-junbanni-nashi-22.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりなし・2けたと2けた</span>
+        <span class="spec">2けたと2けたの筆算。くり下がりのない計算を、一の位・十の位・こたえと、順番に進める手順です。</span>
+        <span class="open">開く・保存する</span>
+      </a>
+      <a class="card" href="tejun-hikizan-junbanni-ari-21.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりあり・2けたと1けた</span>
+        <span class="spec">2けたと1けたの筆算。くり下がりのある計算を、一の位・十の位・こたえと、順番に進める手順です。</span>
+        <span class="open">開く・保存する</span>
+      </a>
+      <a class="card" href="tejun-hikizan-junbanni-ari-22.html?v=3" target="_blank" rel="noopener">
+        <span class="badge">はがきサイズ・1ページ</span>
+        <span class="name">くりさがりあり・2けたと2けた</span>
+        <span class="spec">2けたと2けたの筆算。くり下がりのある計算を、一の位・十の位・こたえと、順番に進める手順です。</span>
         <span class="open">開く・保存する</span>
       </a>
     </div>
@@ -169,7 +213,7 @@
     <ul>
       <li><strong>iPhone・iPadの場合</strong>は、カードを開いて<strong>「PDFを保存・印刷する」</strong>を押してください。共有画面から「ファイルに保存」や「プリント」が選べます。</li>
       <li><strong>たし算の3枚</strong>は、はがきサイズ（横148mm×縦100mm）のページです。はがきサイズの用紙に<strong>横向き・実寸（100%）</strong>で印刷してください。A4用紙に印刷する場合は、拡大・縮小をせず「実際のサイズ（100%）」を選ぶと、はがきサイズのまま印刷できます。</li>
-      <li><strong>ひき算の2つ</strong>は、A4横向きの1ページにカードが4枚並んでいます。A4用紙に<strong>横向き・実寸（100%）</strong>で印刷して、4枚に切り分けてください。</li>
+      <li><strong>ひき算の8枚</strong>も、はがきサイズ（横148mm×縦100mm）のページです。はがきサイズの用紙に<strong>横向き・実寸（100%）</strong>で印刷してください。A4用紙に印刷する場合は、拡大・縮小をせず「実際のサイズ（100%）」を選ぶと、はがきサイズのまま印刷できます。</li>
       <li><strong>わり算</strong>は2ページで、1ページの大きさは横約152mm×縦約114mmと、はがきより少し大きめです。実寸（100%）で印刷する場合はA4などの用紙を使ってください。はがきサイズの用紙に印刷する場合は「用紙に合わせる」を選ぶと、少し縮小されて収まります。</li>
     </ul>
   </div>
@@ -182,11 +226,17 @@
     ["tejun-tashizan-nashi.html?v=2", "たしざん（くりあがりなし）.pdf"],
     ["tejun-tashizan-ari.html?v=2", "たしざん（くりあがりあり）.pdf"],
     ["tejun-tashizan-3keta.html?v=2", "たしざん（3けた）.pdf"],
-    ["tejun-hikizan-douji.html?v=2", "ひきざん（同時処理）手順カード4枚.pdf"],
-    ["tejun-hikizan-keiji.html?v=2", "ひきざん（継次処理）手順カード4枚.pdf"],
+    ["tejun-hikizan-doujini-nashi-21.html?v=3", "ひきざん（同時に・くりさがりなし・2けたと1けた）.pdf"],
+    ["tejun-hikizan-doujini-nashi-22.html?v=3", "ひきざん（同時に・くりさがりなし・2けたと2けた）.pdf"],
+    ["tejun-hikizan-doujini-ari-21.html?v=3", "ひきざん（同時に・くりさがりあり・2けたと1けた）.pdf"],
+    ["tejun-hikizan-doujini-ari-22.html?v=3", "ひきざん（同時に・くりさがりあり・2けたと2けた）.pdf"],
+    ["tejun-hikizan-junbanni-nashi-21.html?v=3", "ひきざん（順番に・くりさがりなし・2けたと1けた）.pdf"],
+    ["tejun-hikizan-junbanni-nashi-22.html?v=3", "ひきざん（順番に・くりさがりなし・2けたと2けた）.pdf"],
+    ["tejun-hikizan-junbanni-ari-21.html?v=3", "ひきざん（順番に・くりさがりあり・2けたと1けた）.pdf"],
+    ["tejun-hikizan-junbanni-ari-22.html?v=3", "ひきざん（順番に・くりさがりあり・2けたと2けた）.pdf"],
     ["tejun-warizan.html?v=2", "わりざんの手順.pdf"]
   ];
-  var ZIP_NAME = "筆算の手順カード6件.zip";
+  var ZIP_NAME = "筆算の手順カード12件.zip";
   var btn = document.getElementById("zipBtn");
   var statusEl = document.getElementById("zipStatus");
   var zipFile = null, zipUrl = null;
@@ -259,7 +309,7 @@
   }
   function saveZip() {
     if (isIOS() && zipFile && navigator.canShare && navigator.canShare({files: [zipFile]})) {
-      return navigator.share({files: [zipFile], title: "筆算の手順カード6件"});
+      return navigator.share({files: [zipFile], title: "筆算の手順カード12件"});
     }
     downloadZip();
     return Promise.resolve();
