@@ -411,6 +411,42 @@ html[data-theme="blocks"] .bookCover{background:linear-gradient(100deg,#1f6a94 0
 .bookCover .owner input::placeholder{color:rgba(255,248,230,.75)}
 @media(max-width:680px){.bookStage{grid-template-columns:40px minmax(0,1fr) 40px}.bookPage{padding:14px}.bookKanji{font-size:84px}.bookMeaning{font-size:16px}}
 
+/* v6: cover flip, tap quiz, overlap fixes */
+#coverView{perspective:1500px}
+.bookCover{transform-origin:left center;touch-action:none;cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.bookCover.dragging{cursor:grabbing}
+.bookCover .coverEdge{position:absolute;top:0;bottom:0;right:0;width:36px;border-radius:0 22px 22px 0;background:linear-gradient(90deg,transparent,rgba(255,248,220,.35));pointer-events:none}
+.coverHint{font-size:13px;color:#7a8578;margin-top:2px}
+.quizCover{position:absolute;left:26px;right:26px;top:54px;bottom:152px;z-index:4;border:2.5px dashed var(--teal);border-radius:16px;background:repeating-linear-gradient(45deg,#fffdf2,#fffdf2 14px,#f6ecd2 14px,#f6ecd2 28px);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.quizCover b{font-family:var(--kanji-font);font-size:76px;line-height:1;color:var(--teal)}
+.quizCover span{font-size:15px;line-height:1.7}
+.quizActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:3}
+.quizActions button{font-size:14px;min-height:44px;border-radius:999px;padding:8px 18px}
+#quizBtn[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:bold}
+.bookPage.right.hideRight .bookArt,.bookPage.right.hideRight .bookMeaning,.bookPage.right.hideRight .bookExample{filter:blur(16px);opacity:.3}
+.hideRightNote{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:4;background:#fffdf6;border:2px dashed var(--teal);border-radius:14px;padding:14px 20px;font-size:16px;text-align:center;pointer-events:none;box-shadow:0 8px 22px rgba(60,50,30,.2)}
+.bookPage.right{position:relative}
+.bookArt,.bookMeaning,.bookKanji,.bookYomi{cursor:pointer}
+/* overlap fixes */
+.bookPage.left .themeDeco{width:88px;height:52px;z-index:0;opacity:.55;left:0;bottom:0}
+#indexPanel.open~.bookStage .bookKanji{font-size:clamp(76px,9vw,124px)}
+#indexPanel.open~.bookStage .bookPage{padding:12px 24px;gap:6px}
+#indexPanel.open~.bookStage .bookArt{height:32%}
+#indexPanel.open~.bookStage .stampMark{width:64px;height:64px;bottom:104px}
+@media(max-width:1280px){#bookCount{display:none}}
+.bookActions{position:relative;z-index:3}
+.stampMark{bottom:122px;right:16px;width:84px;height:84px;z-index:2}
+.bookmarkRibbon{right:14px;height:92px}
+.sampleRibbon{z-index:4}
+.bookFoot{font-size:13px;padding:0 4px}
+.bookFoot span:last-child{text-align:right}
+.bookTools{gap:6px}
+.bookTools .search{min-width:150px}
+.bookTools button{white-space:nowrap}
+.stickyEditor{max-height:calc(100% - 24px);overflow:auto}
+.coverBtns button{max-width:100%}
+@media(max-height:760px){.bookCover .bigKanji{font-size:64px}.bookCover h1{font-size:38px;margin-top:10px}.bookCover .themeDeco{height:84px;bottom:64px}}
+
 </style>
 <div id="dictionaryApp"><header><div class="brand"><span class="seal">字</span><div><h1>my漢字じてん</h1><small>かいて、えがいて、ことばにしよう。</small></div></div><div class="metadata"><label>学年のしるし<select id="grade" aria-label="学年のしるし"><option value="">未設定</option><option>１年</option><option>２年</option><option>３年</option><option>４年</option><option>５年</option><option>６年</option><option>その他</option></select></label><label>単元のしるし<input id="unit" list="units" placeholder="例：春のことば" maxlength="100"><datalist id="units"></datalist></label><span id="ownerLabel"></span></div><div class="headActions"><label class="themePick">テーマ<select id="themeSelect" aria-label="テーマを選ぶ"><option value="forest">① 動物の森</option><option value="skysea">② 空と海</option><option value="toybox">③ おもちゃ箱</option><option value="sweets">④ おかしの国</option><option value="blocks">⑤ ブロックの国</option><option value="simple">⑥ シンプル</option></select></label><a class="homeLink" href="https://icoaplus.github.io/materials/#mat-watashi-kanji-jiten">⌂ ホームにもどる</a><button id="new" class="primary">＋ あたらしく作る</button></div></header>
 <main><aside><label class="profileLabel">つかう人<select id="profile" aria-label="利用者"></select></label><div class="profileActions"><button id="addProfile">＋ つかう人を追加</button><button id="renameProfile">名前を変更</button></div><div class="asidehead"><h2>わたしのページ</h2><span id="count">0字</span></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="漢字・意味でさがす" aria-label="漢字・意味・単元で検索"></label><div class="filterLabel">学年でえらぶ</div><div id="gradeTabs" class="tabs" role="group" aria-label="学年で絞り込み"></div><div class="filterLabel">単元でえらぶ</div><div id="unitTabs" class="tabs" role="group" aria-label="単元で絞り込み"></div><div id="list"></div><div class="backup"><button id="printCurrent">このページを印刷・PDF</button><button id="printList">表示中の一覧を印刷・PDF</button><button id="fontButton">UD教科書体ファイルを設定</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden><div id="fontStatus" class="fontStatus">端末に入っているUD教科書体を優先します。</div><label class="fontPick">字のフォント<select id="fontSelect" aria-label="字のフォントを選ぶ"><option value="kyokasho">教科書体（おすすめ）</option><option value="mincho">明朝</option><option value="gothic">ゴシック</option><option value="udgothic">UDゴシック</option></select></label><div class="fontStatus">明朝・ゴシックは、とめ・はね・はらいが学習用の字形と違う字があります。お手本は教科書体がおすすめです。</div><button id="export">データを書き出す</button><button id="import">データを読み込む</button><input type="file" id="importfile" accept="application/json,.json" hidden><a class="dlLink" href="index.html" download="わたしの漢字じてん.html">このアプリをダウンロード</a><p>書いた内容は自動で、この端末のブラウザの中に保存します。ブラウザのデータを消すと消えます。ほかの端末やブラウザへは、書き出して移せます。</p></div></aside>
@@ -833,5 +869,163 @@ setTimeout(()=>{if(!dirty)setMode('cover')},900);
 /* keep book in sync after saves / profile switches (renderList is called there) */
 const _renderList=renderList;
 renderList=function(){_renderList();if(document.body.classList.contains('bookMode'))renderBook()};
+
+/* ===== v6: cover flip / tap quiz / first page back to cover ===== */
+let quizMode=false,quizRevealed=false,hideRight=false;
+const quizBtn=document.createElement('button');quizBtn.id='quizBtn';quizBtn.textContent='🎲 かくして おもいだす';quizBtn.setAttribute('aria-pressed','false');
+quizBtn.title='絵と意味を見て、漢字を思い出すあそび';
+$('indexToggle').after(quizBtn);$('bookSearch').placeholder='漢字・意味で字引する';
+quizBtn.onclick=()=>{quizMode=!quizMode;quizRevealed=false;quizBtn.setAttribute('aria-pressed',String(quizMode));renderBook();status(quizMode?'絵と意味から、字を思い出してみよう':'かくすのを やめました')};
+function currentBookPage(){const pages=bookPages();return pages.length?pages[bookIndex(pages)]:null}
+function applyQuiz(){
+  const spread=$('bookSpread'),left=spread.querySelector('.bookPage.left'),right=spread.querySelector('.bookPage.right');
+  const pages=bookPages();
+  $('prevPage').disabled=!pages.length;
+  $('prevPage').title=pages.length&&bookIndex(pages)===0?'表紙へ':'前のページへ';
+  if(!left||!right)return;
+  const p=currentBookPage();if(!p)return;
+  right.classList.toggle('hideRight',hideRight);
+  if(hideRight){const n=document.createElement('div');n.className='hideRightNote';n.textContent='？ 字から意味を思い出して、タップで答え合わせ';right.append(n)}
+  const ex=right.querySelector('.bookExample b');
+  if(quizMode&&!quizRevealed){
+    if(ex)ex.textContent=ex.textContent.split(p.kanji).join('□');
+    const cov=document.createElement('button');cov.className='quizCover';cov.id='quizCover';
+    cov.innerHTML='<b>？</b><span>絵と意味から思い出して、<br>タップで答え合わせ</span>';
+    cov.onclick=()=>{quizRevealed=true;renderBookKeepQuiz()};
+    left.append(cov);
+  }else if(quizMode&&quizRevealed){
+    const qa=document.createElement('div');qa.className='quizActions';
+    const ok=document.createElement('button');ok.className='primary';ok.textContent='○ わかった！';
+    ok.onclick=async()=>{if(!p.stamped){p.stamped=true;p.updated=Date.now();try{await writePages([p])}catch(e){}renderList()}status('○ おぼえた印を押しました');nextYet(p.id)};
+    const yet=document.createElement('button');yet.textContent='まだ → つぎへ';
+    yet.onclick=()=>nextYet(p.id);
+    qa.append(ok,yet);left.append(qa);
+  }
+}
+const _renderBookV6=renderBook;
+renderBook=function(dir){quizRevealed=false;hideRight=false;_renderBookV6(dir);applyQuiz()};
+function renderBookKeepQuiz(){const r=quizRevealed,h=hideRight;_renderBookV6();quizRevealed=r;hideRight=h;applyQuiz()}
+/* prev button / arrow key from first page goes to the cover */
+$('prevPage').onclick=()=>{const pages=bookPages();if(pages.length&&bookIndex(pages)===0)setMode('cover');else flip(-1)};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'||!document.body.classList.contains('bookMode'))return;
+  if(e.target.closest('input,textarea,select'))return;
+  const pages=bookPages();if(pages.length&&bookIndex(pages)===0)setMode('cover');
+});
+/* tap picture/meaning -> hide them; tap kanji -> quiz hide. Drags still flip. */
+let tapCand=null;
+$('bookSpread').addEventListener('pointerdown',e=>{
+  if(e.button>0||e.target.closest('button,textarea,input,select,a,.stickyEditor'))return;
+  const spread=$('bookSpread'),rect=spread.getBoundingClientRect();
+  const x=e.clientX-rect.left,ratio=x/rect.width;
+  const pages=bookPages();if(!pages.length)return;
+  const i=bookIndex(pages);
+  const tapTarget=e.target.closest('.bookArt,.bookMeaning,.bookExample,.bookKanji,.bookYomi');
+  if(i===0&&ratio<0.38&&!tapTarget){
+    /* drag left edge of first page back to the cover */
+    e.stopPropagation();e.preventDefault();
+    const cur=pages[0];
+    const under=document.createElement('div');under.className='flipUnder prev';
+    under.style.background='linear-gradient(100deg,var(--cover2),var(--cover))';under.style.color='#f7efdb';
+    const uy=document.createElement('div');uy.className='leafYomi';uy.style.color='#f7efdb';uy.textContent='わたしの';
+    const uk=document.createElement('div');uk.className='leafKanji';uk.style.color='#f7efdb';uk.textContent='字';under.append(uy,uk);
+    const leaf=document.createElement('div');leaf.className='flipLeaf prev';
+    leaf.append(leafFace('front',cur),leafFace('back',null));
+    leaf.querySelector('.face.back').innerHTML='<div class="leafYomi">表紙へ</div>';
+    spread.append(under,leaf);
+    tapCand={kind:'toCover',id:e.pointerId,x0:e.clientX,y0:e.clientY,leaf,under,width:rect.width,progress:0,lastX:e.clientX,lastT:performance.now(),vel:0};
+    spread.classList.add('dragging');
+    try{spread.setPointerCapture(e.pointerId)}catch(err){}
+    return;
+  }
+  if(tapTarget&&ratio>0.10&&ratio<0.90){
+    e.stopPropagation();
+    tapCand={kind:'tap',id:e.pointerId,x0:e.clientX,y0:e.clientY,target:tapTarget};
+  }
+},true);
+$('bookSpread').addEventListener('pointermove',e=>{
+  if(!tapCand||tapCand.kind!=='toCover'||e.pointerId!==tapCand.id)return;
+  const dx=e.clientX-tapCand.x0;
+  const p=Math.max(0,Math.min(1,dx/(tapCand.width*0.42)));
+  tapCand.progress=p;
+  const now=performance.now();
+  if(now>tapCand.lastT)tapCand.vel=(e.clientX-tapCand.lastX)/(now-tapCand.lastT);
+  tapCand.lastX=e.clientX;tapCand.lastT=now;
+  tapCand.leaf.style.transform='rotateY('+(180*p)+'deg)';
+  tapCand.leaf.querySelectorAll('.leafShade').forEach(sh=>sh.style.opacity=String(Math.sin(p*Math.PI)*0.9));
+  e.preventDefault();
+},true);
+function endTapCand(e,cancelled){
+  if(!tapCand||e.pointerId!==tapCand.id)return;
+  const d=tapCand;tapCand=null;
+  const spread=$('bookSpread');spread.classList.remove('dragging');
+  if(d.kind==='toCover'){
+    const freshVel=performance.now()-d.lastT<90?d.vel:0;
+    const go=!cancelled&&(d.progress>0.32||freshVel>0.45);
+    d.leaf.style.transition='transform .24s ease-out';
+    requestAnimationFrame(()=>{d.leaf.style.transform='rotateY('+(go?180:0)+'deg)'});
+    setTimeout(()=>{d.leaf.remove();d.under.remove();if(go)setMode('cover')},250);
+    return;
+  }
+  if(cancelled)return;
+  const dx=e.clientX-d.x0,dy=e.clientY-d.y0;
+  if(Math.hypot(dx,dy)>12){
+    if(dx<=-60)flip(1);else if(dx>=60){const pages=bookPages();if(pages.length&&bookIndex(pages)===0)setMode('cover');else flip(-1)}
+    return;
+  }
+  const t=d.target;
+  if(t.closest('.bookKanji,.bookYomi')){
+    if(!quizMode){quizMode=true;quizBtn.setAttribute('aria-pressed','true')}
+    quizRevealed=false;renderBookKeepQuiz();
+    status('絵と意味から思い出して、？をタップで答え合わせ');
+  }else{
+    hideRight=!hideRight;renderBookKeepQuiz();
+    status(hideRight?'絵と意味をかくしました。字から思い出してみよう':'絵と意味を見せました');
+  }
+}
+$('bookSpread').addEventListener('pointerup',e=>endTapCand(e,false),true);
+$('bookSpread').addEventListener('pointercancel',e=>endTapCand(e,true),true);
+/* cover: drag the right edge to open; tap to open */
+(function coverFlip(){
+  const cover=document.querySelector('.bookCover');if(!cover)return;
+  const edge=document.createElement('div');edge.className='coverEdge';edge.setAttribute('aria-hidden','true');cover.append(edge);
+  const hint=document.createElement('div');hint.className='coverHint';hint.textContent='表紙のはしを ゆびで つかんで めくれるよ';
+  const btns=document.querySelector('.coverBtns');if(btns)btns.after(hint);
+  let drag=null;
+  cover.addEventListener('pointerdown',e=>{
+    if(drag||e.button>0||e.target.closest('input,button,a'))return;
+    const rect=cover.getBoundingClientRect();
+    if(e.clientX-rect.left<rect.width*0.25)return;
+    drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,width:rect.width,progress:0,lastX:e.clientX,lastT:performance.now(),vel:0};
+    cover.classList.add('dragging');cover.style.transition='none';
+    try{cover.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  });
+  cover.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x0;
+    const p=Math.max(0,Math.min(1,-dx/(drag.width*0.75)));
+    drag.progress=p;
+    const now=performance.now();
+    if(now>drag.lastT)drag.vel=(e.clientX-drag.lastX)/(now-drag.lastT);
+    drag.lastX=e.clientX;drag.lastT=now;
+    cover.style.transform='rotateY('+(-165*p)+'deg)';
+    cover.style.opacity=String(1-p*0.55);
+    e.preventDefault();
+  });
+  function end(e,cancelled){
+    if(!drag||e.pointerId!==drag.id)return;
+    const d=drag;drag=null;cover.classList.remove('dragging');
+    const dist=Math.hypot(e.clientX-d.x0,e.clientY-d.y0);
+    const freshVel=performance.now()-d.lastT<90?d.vel:0;
+    const go=!cancelled&&(d.progress>0.30||freshVel<-0.45||dist<10);
+    cover.style.transition='transform .28s ease-out,opacity .28s ease-out';
+    requestAnimationFrame(()=>{cover.style.transform='rotateY('+(go?-165:0)+'deg)';cover.style.opacity=go?'0.75':'1'});
+    setTimeout(()=>{cover.style.transition='none';cover.style.transform='';cover.style.opacity='';if(go)setMode('book')},300);
+  }
+  cover.addEventListener('pointerup',e=>end(e,false));
+  cover.addEventListener('pointercancel',e=>end(e,true));
+  cover.addEventListener('contextmenu',e=>e.preventDefault());
+})();
 
 </script></html>
