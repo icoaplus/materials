@@ -358,6 +358,57 @@ html[data-theme="simple"] .themeDeco{opacity:.55}
 .bookArt{flex:none;height:42%;max-height:none}
 .bookMeaning{flex:1;min-height:0}
 .bookActions{flex:none;position:relative;z-index:2}
+
+/* v5: finger flip leaf, bookmark ribbon, sticky notes, richer deco */
+.bookSpread{touch-action:none;-webkit-touch-callout:none;cursor:grab}
+.bookSpread.dragging{cursor:grabbing}
+.bookSpread .edgeHint{position:absolute;top:0;bottom:0;width:34px;z-index:4;pointer-events:none;opacity:.55}
+.bookSpread .edgeHint.r{right:0;background:linear-gradient(90deg,transparent,rgba(90,70,40,.16))}
+.bookSpread .edgeHint.l{left:0;background:linear-gradient(270deg,transparent,rgba(90,70,40,.16))}
+.flipLeaf{position:absolute;top:0;bottom:0;width:50%;z-index:6;pointer-events:none;transform-style:preserve-3d;will-change:transform}
+.flipLeaf.next{right:0;transform-origin:left center}
+.flipLeaf.prev{left:0;transform-origin:right center}
+.flipLeaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;background:linear-gradient(100deg,#fffdf4,#f7ecd2);box-shadow:inset 0 0 40px rgba(120,90,40,.18)}
+.flipLeaf.next .face.front{border-radius:0 10px 10px 0;background:linear-gradient(90deg,#efe2c4,#fffdf4 18%,#fffdf4)}
+.flipLeaf.prev .face.front{border-radius:10px 0 0 10px;background:linear-gradient(270deg,#efe2c4,#fffdf4 18%,#fffdf4)}
+.flipLeaf .face.back{transform:rotateY(180deg);background:linear-gradient(100deg,#fdf6e3,#f3e7c8)}
+.flipLeaf .leafKanji{font-family:var(--kanji-font);font-size:clamp(80px,12vw,150px);line-height:1.1;color:var(--ink)}
+.flipLeaf .leafYomi{font-family:var(--kanji-font);font-size:22px;letter-spacing:.3em;color:#7d6c4e}
+.flipLeaf .leafShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,40,10,.28),transparent 45%);opacity:0}
+.flipUnder{position:absolute;top:0;bottom:0;width:50%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--paper);pointer-events:none}
+.flipUnder.next{right:0}.flipUnder.prev{left:0}
+.flipUnder .leafKanji{font-family:var(--kanji-font);font-size:clamp(80px,12vw,150px);line-height:1.1;color:var(--ink)}
+.flipUnder .leafYomi{font-family:var(--kanji-font);font-size:22px;letter-spacing:.3em;color:#7d6c4e}
+.bookmarkRibbon{position:absolute;top:-2px;right:64px;width:30px;height:104px;z-index:5;pointer-events:none;background:linear-gradient(#c23b2e,#a52e22);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);box-shadow:0 4px 8px rgba(0,0,0,.25);display:flex;justify-content:center;padding-top:10px;color:#ffe9c9;font-family:var(--kanji-font);font-size:15px;writing-mode:vertical-rl;letter-spacing:.2em}
+html[data-theme="skysea"] .bookmarkRibbon{background:linear-gradient(#ff8fa3,#e56b8c)}
+html[data-theme="sweets"] .bookmarkRibbon{background:linear-gradient(#d6336c,#b84a78)}
+html[data-theme="blocks"] .bookmarkRibbon{background:linear-gradient(#ffd34d,#f2b705);color:#6b4a00}
+html[data-theme="toybox"] .bookmarkRibbon{background:linear-gradient(#ff7089,#e5567a)}
+.stickyWrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sticky{position:relative;border:none;text-align:left;max-width:190px;min-width:104px;padding:10px 12px 12px;font-size:14px;line-height:1.5;color:#4a3f28;border-radius:2px 2px 14px 2px;box-shadow:0 4px 8px rgba(90,70,30,.25);transform:rotate(-1.6deg);white-space:pre-wrap;word-break:break-word}
+.sticky:nth-child(2n){transform:rotate(1.4deg)}
+.sticky::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:rgba(255,255,255,.45);border-bottom:1px dashed rgba(90,70,30,.25)}
+.sticky.yellow{background:#fff3a6}.sticky.pink{background:#ffd9e4}.sticky.blue{background:#cdeffb}.sticky.green{background:#d7f0c2}
+.stickyEditor{position:absolute;inset:auto 18px 18px auto;z-index:8;width:min(320px,86%);background:#fffdf6;border:2px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(60,50,30,.3);padding:14px;display:flex;flex-direction:column;gap:10px}
+.stickyEditor textarea{border:1px solid var(--line);border-radius:8px;padding:9px;font-size:16px;min-height:74px;background:#fff}
+.stickyColors{display:flex;gap:8px;align-items:center}
+.stickyColors button{width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;border:2px solid rgba(0,0,0,.15)}
+.stickyColors button[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--teal)}
+.stickyEditor .row{display:flex;gap:8px;flex-wrap:wrap}
+.stickyEditor .row button{font-size:13px;min-height:40px;border-radius:999px}
+.indexRow .pin{flex:none;font-size:13px;color:#b84a78}
+/* richer deco placement */
+.bookCover .themeDeco{left:48px;right:12px;bottom:76px;height:112px}
+.bookPage.left .themeDeco{width:158px;height:94px}
+article.paper>.themeDeco{width:118px;height:70px}
+#indexPanel>.themeDeco{width:108px;height:62px}
+.bookCover .bigKanji{font-size:88px}
+html[data-theme="forest"] .bookCover{background:linear-gradient(100deg,#33512f 0 24px,#3f6b3a 24px 32px,#557f4a 72%,#6b9a58),radial-gradient(circle at 80% 12%,rgba(255,240,180,.5),transparent 42%)}
+html[data-theme="skysea"] .bookCover{background:linear-gradient(100deg,#1a5a80 0 24px,#22719f 24px 32px,#2e9db8 55%,#57b8d6)}
+html[data-theme="toybox"] .bookCover{background:linear-gradient(100deg,#d96a2e 0 24px,#f08a3c 24px 32px,#f6a83c 60%,#ffc93c)}
+html[data-theme="sweets"] .bookCover{background:linear-gradient(100deg,#b84a78 0 24px,#d16a92 24px 32px,#e58bb0 60%,#f4b8cf)}
+html[data-theme="blocks"] .bookCover{background:linear-gradient(100deg,#1f6a94 0 24px,#2e86b8 24px 32px,#2e86b8 70%)}
+.bookCover .owner input::placeholder{color:rgba(255,248,230,.75)}
 @media(max-width:680px){.bookStage{grid-template-columns:40px minmax(0,1fr) 40px}.bookPage{padding:14px}.bookKanji{font-size:84px}.bookMeaning{font-size:16px}}
 
 </style>
@@ -373,6 +424,7 @@ html[data-theme="simple"] .themeDeco{opacity:.55}
 <div class="coverBtns"><button id="openBookBtn" class="primary">じてんを ひらく</button>
 <button id="openIndexBtn">じびきで 引く</button>
 <button id="nextYetBtn">つぎの まだの字へ</button>
+<button id="bookmarkBtn" hidden>🔖 しおりのページへ</button>
 <button id="addSamplesBtn" class="linkBtn" hidden>見本のページを入れる</button>
 <button id="removeSamplesBtn" class="linkBtn" hidden>見本のページを消す</button></div></div>
 </section>
@@ -381,18 +433,18 @@ html[data-theme="simple"] .themeDeco{opacity:.55}
 <div class="bookTools"><label class="search"><span>⌕</span><input id="bookSearch" type="search" placeholder="漢字・意味・単元で字引する" aria-label="辞典を検索"></label><span id="bookCount"></span><span class="stampChips" role="group" aria-label="おぼえた印で絞り込み"><button data-stamp="" aria-pressed="true">印：すべて</button><button data-stamp="yet" aria-pressed="false">まだ</button><button data-stamp="done" aria-pressed="false">おぼえた</button></span><button id="indexToggle" aria-expanded="false">じびき</button><button id="editThis" class="primary">このページを直す</button></div>
 <div id="indexPanel" aria-label="見出し字の一覧"><div class="themeDeco" aria-hidden="true"></div></div>
 <div class="bookStage"><button id="prevPage" class="flipBtn" aria-label="前のページへ">‹</button><div id="bookSpread" class="bookSpread"></div><button id="nextPage" class="flipBtn" aria-label="次のページへ">›</button><nav id="rowTabs" aria-label="つめ（行の見出し）"></nav></div>
-<div class="bookFoot"><span id="pageNum"></span><span>ページの左右を押す・横にスワイプ・←→キーでもめくれます</span></div>
+<div class="bookFoot"><span id="pageNum"></span><span>ページのはしを ゆびで つかんで めくれるよ（左右のボタン・←→キーでも）</span></div>
 </section>
 <p class="note">書いた内容は自動で保存します。左の一覧や「めくって引く」のじびきから、目的の字へ飛べます。保存したページは、左の一覧から開いて書き直せます。</p></section></main></div><section id="printArea"></section><dialog id="profileDialog"><form id="profileForm"><h2>つかう人を追加</h2><label>名前・ニックネーム<input id="profileName" maxlength="40" required autocomplete="off"></label><p>同じタブレットで、辞典を分けて保存します。</p><div><button type="button" id="cancelProfile">やめる</button><button class="primary">追加する</button></div></form></dialog><script>'use strict';
 const $=id=>document.getElementById(id), KEY='icoa-kanji-dictionary-v1';
-let records=[],current=null,strokes=[],dirty=false,stamped=false,sampleFlag=false,samplePic='',activeStroke=null,color='#303c43',eraser=false,db,profiles=[],profileId='legacy',gradeFilter='',unitFilter='',renaming=false,saveTimer=null,saving=false,saveAgain=false;
+let records=[],current=null,strokes=[],dirty=false,stamped=false,sampleFlag=false,samplePic='',notes=[],activeStroke=null,color='#303c43',eraser=false,db,profiles=[],profileId='legacy',gradeFilter='',unitFilter='',renaming=false,saveTimer=null,saving=false,saveAgain=false;
 const canvas=$('drawing'),ctx=canvas.getContext('2d');
 function uid(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')}
 const opening=indexedDB.open(KEY,2);
 opening.onupgradeneeded=e=>{const d=opening.result,tx=opening.transaction;if(!d.objectStoreNames.contains('pages'))d.createObjectStore('pages',{keyPath:'id'});if(!d.objectStoreNames.contains('profiles'))d.createObjectStore('profiles',{keyPath:'id'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'id'});tx.objectStore('profiles').put({id:'legacy',name:'これまでの辞典'});const cursor=tx.objectStore('pages').openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(c){if(!c.value.profileId)c.update({...c.value,profileId:'legacy',grade:'',unit:''});c.continue()}}};
 opening.onblocked=()=>status('ほかのタブの辞典を閉じて、開き直してください');
 opening.onerror=()=>{status('保存機能を開けません。ブラウザの設定を確認してください。');$('save').disabled=true};
-opening.onsuccess=async()=>{db=opening.result;db.onversionchange=()=>db.close();try{records=(await request(db.transaction('pages').objectStore('pages').getAll())).map(r=>({yomi:'',example:'',stamped:false,sample:false,samplePic:'',...r}));profiles=await request(db.transaction('profiles').objectStore('profiles').getAll());const settings=await request(db.transaction('settings').objectStore('settings').getAll());profileId=settings.find(x=>x.id==='activeProfile')?.value||'legacy';if(!profiles.some(p=>p.id===profileId))profileId=profiles[0].id;renderProfiles();renderTabs();renderList();const draft=settings.find(x=>x.id==='draft')?.value;if(draft&&draft.profileId===profileId&&(draft.kanji||draft.meaning||(draft.strokes&&draft.strokes.length))){current=draft.current&&records.some(r=>r.id===draft.current)?draft.current:null;$('grade').value=draft.grade||'';$('unit').value=draft.unit||'';strokes=structuredClone(draft.strokes||[]);$('kanji').value=draft.kanji||'';$('meaning').value=draft.meaning||'';$('yomi').value=draft.yomi||'';$('example').value=draft.example||'';stamped=!!draft.stamped;sampleFlag=!!draft.sample;samplePic=draft.samplePic||'';syncStampToggle();dirty=true;$('delete').hidden=!current;$('pageLabel').textContent=draft.kanji?'「'+draft.kanji+'」のページ':'あたらしいページ';redraw();renderList();scheduleSave()}const font=settings.find(x=>x.id==='udFont');if(font){try{await installFont(font.data)}catch{$('fontStatus').textContent='保存したフォントを読み込めません。設定し直してください。'}}status('かいてみよう');$('ownerLabel').textContent=profileName()+' のページ'}catch{status('保存データを読み込めませんでした')}};
+opening.onsuccess=async()=>{db=opening.result;db.onversionchange=()=>db.close();try{records=(await request(db.transaction('pages').objectStore('pages').getAll())).map(r=>({yomi:'',example:'',stamped:false,sample:false,samplePic:'',notes:[],...r}));profiles=await request(db.transaction('profiles').objectStore('profiles').getAll());const settings=await request(db.transaction('settings').objectStore('settings').getAll());profileId=settings.find(x=>x.id==='activeProfile')?.value||'legacy';if(!profiles.some(p=>p.id===profileId))profileId=profiles[0].id;renderProfiles();renderTabs();renderList();const draft=settings.find(x=>x.id==='draft')?.value;if(draft&&draft.profileId===profileId&&(draft.kanji||draft.meaning||(draft.strokes&&draft.strokes.length))){current=draft.current&&records.some(r=>r.id===draft.current)?draft.current:null;$('grade').value=draft.grade||'';$('unit').value=draft.unit||'';strokes=structuredClone(draft.strokes||[]);$('kanji').value=draft.kanji||'';$('meaning').value=draft.meaning||'';$('yomi').value=draft.yomi||'';$('example').value=draft.example||'';stamped=!!draft.stamped;sampleFlag=!!draft.sample;samplePic=draft.samplePic||'';notes=structuredClone(draft.notes||[]);syncStampToggle();dirty=true;$('delete').hidden=!current;$('pageLabel').textContent=draft.kanji?'「'+draft.kanji+'」のページ':'あたらしいページ';redraw();renderList();scheduleSave()}const font=settings.find(x=>x.id==='udFont');if(font){try{await installFont(font.data)}catch{$('fontStatus').textContent='保存したフォントを読み込めません。設定し直してください。'}}status('かいてみよう');$('ownerLabel').textContent=profileName()+' のページ'}catch{status('保存データを読み込めませんでした')}};
 function putStore(store,values){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');values.forEach(v=>tx.objectStore(store).put(v));tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
 function profileName(){return profiles.find(p=>p.id===profileId)?.name||'辞典'}
 function renderProfiles(){const el=$('profile');el.replaceChildren();for(const p of profiles){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;el.append(o)}el.value=profileId}
@@ -404,14 +456,14 @@ function writePages(pages,remove){return new Promise((res,rej)=>{const tx=db.tra
 function status(t,ok){const el=$('status');el.textContent=t;el.classList.toggle('saved',!!ok)}
 function changed(){dirty=true;status('保存しています…');scheduleSave()}
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{savePage(true)},700)}
-async function saveDraft(){if(!db)return;try{await putStore('settings',[{id:'draft',value:{profileId,current,grade:$('grade').value,unit:$('unit').value,kanji:$('kanji').value,meaning:$('meaning').value,yomi:$('yomi').value,example:$('example').value,stamped,sample:sampleFlag,samplePic,strokes:structuredClone(strokes),updated:Date.now()}}])}catch{}}
+async function saveDraft(){if(!db)return;try{await putStore('settings',[{id:'draft',value:{profileId,current,grade:$('grade').value,unit:$('unit').value,kanji:$('kanji').value,meaning:$('meaning').value,yomi:$('yomi').value,example:$('example').value,stamped,sample:sampleFlag,samplePic,notes:structuredClone(notes),strokes:structuredClone(strokes),updated:Date.now()}}])}catch{}}
 async function clearDraft(){if(!db)return;try{await putStore('settings',[{id:'draft',value:null}])}catch{}}
-async function savePage(auto){if(saving){saveAgain=true;return}const kanji=$('kanji').value.trim();if(Array.from(kanji).length!==1){await saveDraft();if(auto)status('漢字を１字入れると、自動で保存します');else{$('kanji').focus();status('漢字を１字入れてください')}return}if(!db){status('保存機能の準備ができていません');return}saving=true;const r={id:current||uid(),profileId,grade:$('grade').value,unit:$('unit').value.trim(),kanji,meaning:$('meaning').value,yomi:$('yomi').value.trim(),example:$('example').value.trim(),stamped,sample:sampleFlag,samplePic,strokes:structuredClone(strokes),updated:Date.now()};try{await writePages([r]);const i=records.findIndex(x=>x.id===r.id);if(i<0)records.push(r);else records[i]=r;current=r.id;dirty=false;await clearDraft();const now=new Date();status('✓ 自動で保存しました '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0'),true);$('delete').hidden=false;$('pageLabel').textContent='「'+kanji+'」のページ';renderTabs();renderList()}catch{await saveDraft();status('保存できませんでした。データを書き出して保管してください。')}saving=false;if(saveAgain){saveAgain=false;if(dirty)scheduleSave()}}
+async function savePage(auto){if(saving){saveAgain=true;return}const kanji=$('kanji').value.trim();if(Array.from(kanji).length!==1){await saveDraft();if(auto)status('漢字を１字入れると、自動で保存します');else{$('kanji').focus();status('漢字を１字入れてください')}return}if(!db){status('保存機能の準備ができていません');return}saving=true;const r={id:current||uid(),profileId,grade:$('grade').value,unit:$('unit').value.trim(),kanji,meaning:$('meaning').value,yomi:$('yomi').value.trim(),example:$('example').value.trim(),stamped,sample:sampleFlag,samplePic,notes:structuredClone(notes),strokes:structuredClone(strokes),updated:Date.now()};try{await writePages([r]);const i=records.findIndex(x=>x.id===r.id);if(i<0)records.push(r);else records[i]=r;current=r.id;dirty=false;await clearDraft();const now=new Date();status('✓ 自動で保存しました '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0'),true);$('delete').hidden=false;$('pageLabel').textContent='「'+kanji+'」のページ';renderTabs();renderList()}catch{await saveDraft();status('保存できませんでした。データを書き出して保管してください。')}saving=false;if(saveAgain){saveAgain=false;if(dirty)scheduleSave()}}
 async function flushSave(){clearTimeout(saveTimer);if(dirty)await savePage(true)}
 function norm(t){return t.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).toLowerCase()}
 function renderList(){const found=filtered();$('list').replaceChildren();$('count').textContent=found.length+' / '+records.filter(r=>r.profileId===profileId).length+'字';for(const r of found){const b=document.createElement('button');b.className='entry'+(current===r.id?' active':'');const k=document.createElement('b');k.textContent=r.kanji;const t=document.createElement('span');const em=document.createElement('em');em.textContent=[r.yomi,r.grade,r.unit].filter(Boolean).join(' ／ ')+(r.stamped?'　○':'')+(r.sample?'　見本':'');t.append(em,document.createTextNode(r.meaning||'意味は これから'));b.append(k,t);b.onclick=()=>{if(document.body.classList.contains('bookMode')){bookId=r.id;renderBook()}else openPage(r)};$('list').append(b)}if(!found.length){const p=document.createElement('div');p.className='empty';p.textContent=($('search').value.trim()||gradeFilter||unitFilter)?'見つかりませんでした。\nことばを変えて、もう一度さがしてみよう。':'まだページがありません。\n「あたらしく作る」から作ろう。';p.style.whiteSpace='pre-line';$('list').append(p)}}
 function mayLeave(){return !dirty||Array.from($('kanji').value.trim()).length===1||confirm('漢字が入っていない書きかけがあります。保存せずに移りますか？')}
-async function openPage(r){if(!mayLeave())return;await flushSave();clearTimeout(saveTimer);await clearDraft();current=r?.id||null;$('grade').value=r?.grade||'';$('unit').value=r?.unit||'';$('ownerLabel').textContent=profileName()+' のページ';strokes=structuredClone(r?.strokes||[]);$('kanji').value=r?.kanji||'';$('meaning').value=r?.meaning||'';$('yomi').value=r?.yomi||'';$('example').value=r?.example||'';stamped=!!r?.stamped;sampleFlag=!!r?.sample;samplePic=r?.samplePic||'';syncStampToggle();dirty=false;activeStroke=null;$('delete').hidden=!current;$('pageLabel').textContent=r?'「'+r.kanji+'」のページ':'あたらしいページ';status(r?'保存したページ':'かいてみよう');redraw();renderList()}
+async function openPage(r){if(!mayLeave())return;await flushSave();clearTimeout(saveTimer);await clearDraft();current=r?.id||null;$('grade').value=r?.grade||'';$('unit').value=r?.unit||'';$('ownerLabel').textContent=profileName()+' のページ';strokes=structuredClone(r?.strokes||[]);$('kanji').value=r?.kanji||'';$('meaning').value=r?.meaning||'';$('yomi').value=r?.yomi||'';$('example').value=r?.example||'';stamped=!!r?.stamped;sampleFlag=!!r?.sample;samplePic=r?.samplePic||'';notes=structuredClone(r?.notes||[]);syncStampToggle();dirty=false;activeStroke=null;$('delete').hidden=!current;$('pageLabel').textContent=r?'「'+r.kanji+'」のページ':'あたらしいページ';status(r?'保存したページ':'かいてみよう');redraw();renderList()}
 function redraw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const s of strokes)drawStroke(s);$('artHint').hidden=strokes.length>0}
 function drawStroke(s){ctx.save();ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';const ps=s.points;if(ps.length===1){ctx.beginPath();ctx.arc(ps[0][0],ps[0][1],s.width/2,0,Math.PI*2);ctx.fill()}else{ctx.beginPath();ctx.moveTo(...ps[0]);for(let i=1;i<ps.length;i++)ctx.lineTo(...ps[i]);ctx.stroke()}ctx.restore()}
 function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]}
@@ -422,8 +474,8 @@ $('save').onclick=()=>savePage(false);
 $('delete').onclick=async()=>{if(!current||!confirm('このページを削除しますか？'))return;try{await writePages([],current);records=records.filter(r=>r.id!==current);dirty=false;await clearDraft();renderTabs();await openPage(null);status('削除しました')}catch{status('削除できませんでした')}};
 $('export').onclick=async()=>{await flushSave();if(dirty){alert('漢字が入っていない書きかけは、書き出しに入りません。');}const blob=new Blob([JSON.stringify({format:KEY,version:2,profiles,pages:records})],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my漢字じてん_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onclick=()=>{if(mayLeave())$('importfile').click()};
-function validPage(p){return p&&typeof p.id==='string'&&p.id.length<150&&typeof p.kanji==='string'&&Array.from(p.kanji).length===1&&typeof p.meaning==='string'&&p.meaning.length<100000&&Number.isFinite(p.updated)&&(p.profileId===undefined||typeof p.profileId==='string')&&(p.grade===undefined||['','１年','２年','３年','４年','５年','６年','その他'].includes(p.grade))&&(p.unit===undefined||(typeof p.unit==='string'&&p.unit.length<=100))&&(p.yomi===undefined||(typeof p.yomi==='string'&&p.yomi.length<=30))&&(p.example===undefined||(typeof p.example==='string'&&p.example.length<=100))&&(p.stamped===undefined||typeof p.stamped==='boolean')&&(p.sample===undefined||typeof p.sample==='boolean')&&(p.samplePic===undefined||(typeof p.samplePic==='string'&&p.samplePic.length<2000000))&&Array.isArray(p.strokes)&&p.strokes.every(s=>s&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>0&&s.width<=100&&typeof s.erase==='boolean'&&Array.isArray(s.points)&&s.points.length>0&&s.points.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isFinite(n)&&Math.abs(n)<100000)))}
-$('importfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>30000000)throw Error();const data=JSON.parse(await f.text());if(data.format!==KEY||![1,2].includes(data.version)||!Array.isArray(data.pages)||!data.pages.every(validPage)||new Set(data.pages.map(p=>p.id)).size!==data.pages.length)throw Error();if(!db)throw Error();const pages=data.pages.map(p=>({...p,profileId:p.profileId||'legacy',grade:p.grade||'',unit:p.unit||'',yomi:p.yomi||'',example:p.example||'',stamped:!!p.stamped,sample:!!p.sample,samplePic:p.samplePic||''}));const importedProfiles=data.version===2?data.profiles:[{id:'legacy',name:'これまでの辞典'}];if(!Array.isArray(importedProfiles)||!importedProfiles.every(p=>p&&typeof p.id==='string'&&p.id.length<150&&typeof p.name==='string'&&p.name.length<=40)||new Set(importedProfiles.map(p=>p.id)).size!==importedProfiles.length||!pages.every(p=>importedProfiles.some(u=>u.id===p.profileId)))throw Error();if(!confirm(pages.length+'字を読み込みます。同じページIDは上書きし、ほかのページは残します。よろしいですか？'))return;await importAll(pages,importedProfiles);for(const p of importedProfiles)if(!profiles.some(x=>x.id===p.id))profiles.push(p);renderProfiles();renderTabs();for(const p of pages){const i=records.findIndex(x=>x.id===p.id);if(i<0)records.push(p);else records[i]=p}dirty=false;await clearDraft();await openPage(null);renderTabs();status(pages.length+'字を読み込みました')}catch{status('読み込めませんでした。書き出した辞典のJSONファイルを選んでください。')}};
+function validPage(p){return p&&typeof p.id==='string'&&p.id.length<150&&typeof p.kanji==='string'&&Array.from(p.kanji).length===1&&typeof p.meaning==='string'&&p.meaning.length<100000&&Number.isFinite(p.updated)&&(p.profileId===undefined||typeof p.profileId==='string')&&(p.grade===undefined||['','１年','２年','３年','４年','５年','６年','その他'].includes(p.grade))&&(p.unit===undefined||(typeof p.unit==='string'&&p.unit.length<=100))&&(p.yomi===undefined||(typeof p.yomi==='string'&&p.yomi.length<=30))&&(p.example===undefined||(typeof p.example==='string'&&p.example.length<=100))&&(p.stamped===undefined||typeof p.stamped==='boolean')&&(p.sample===undefined||typeof p.sample==='boolean')&&(p.samplePic===undefined||(typeof p.samplePic==='string'&&p.samplePic.length<2000000))&&(p.notes===undefined||(Array.isArray(p.notes)&&p.notes.length<=20&&p.notes.every(n=>n&&typeof n.text==='string'&&n.text.length<=200&&['yellow','pink','blue','green'].includes(n.color))))&&Array.isArray(p.strokes)&&p.strokes.every(s=>s&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>0&&s.width<=100&&typeof s.erase==='boolean'&&Array.isArray(s.points)&&s.points.length>0&&s.points.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isFinite(n)&&Math.abs(n)<100000)))}
+$('importfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>30000000)throw Error();const data=JSON.parse(await f.text());if(data.format!==KEY||![1,2].includes(data.version)||!Array.isArray(data.pages)||!data.pages.every(validPage)||new Set(data.pages.map(p=>p.id)).size!==data.pages.length)throw Error();if(!db)throw Error();const pages=data.pages.map(p=>({...p,profileId:p.profileId||'legacy',grade:p.grade||'',unit:p.unit||'',yomi:p.yomi||'',example:p.example||'',stamped:!!p.stamped,sample:!!p.sample,samplePic:p.samplePic||'',notes:Array.isArray(p.notes)?p.notes:[]}));const importedProfiles=data.version===2?data.profiles:[{id:'legacy',name:'これまでの辞典'}];if(!Array.isArray(importedProfiles)||!importedProfiles.every(p=>p&&typeof p.id==='string'&&p.id.length<150&&typeof p.name==='string'&&p.name.length<=40)||new Set(importedProfiles.map(p=>p.id)).size!==importedProfiles.length||!pages.every(p=>importedProfiles.some(u=>u.id===p.profileId)))throw Error();if(!confirm(pages.length+'字を読み込みます。同じページIDは上書きし、ほかのページは残します。よろしいですか？'))return;await importAll(pages,importedProfiles);for(const p of importedProfiles)if(!profiles.some(x=>x.id===p.id))profiles.push(p);renderProfiles();renderTabs();for(const p of pages){const i=records.findIndex(x=>x.id===p.id);if(i<0)records.push(p);else records[i]=p}dirty=false;await clearDraft();await openPage(null);renderTabs();status(pages.length+'字を読み込みました')}catch{status('読み込めませんでした。書き出した辞典のJSONファイルを選んでください。')}};
 window.addEventListener('beforeunload',e=>{if(dirty){savePage(true);if(Array.from($('kanji').value.trim()).length!==1){e.preventDefault();e.returnValue=''}}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty)savePage(true)});redraw();renderList();
 
 function importAll(pages,users){return new Promise((res,rej)=>{const tx=db.transaction(['pages','profiles'],'readwrite');pages.forEach(p=>tx.objectStore('pages').put(p));users.forEach(p=>{if(!profiles.some(x=>x.id===p.id))tx.objectStore('profiles').put(p)});tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
@@ -433,7 +485,7 @@ $('addProfile').onclick=()=>{if(!db||!mayLeave())return;renaming=false;$('profil
 $('profileForm').onsubmit=async e=>{e.preventDefault();const name=$('profileName').value.trim();if(!name)return;if(profiles.some(p=>p.name===name&&(!renaming||p.id!==profileId))){alert('同じ名前があります。別の名前にしてください。');return}const user={id:renaming?profileId:uid(),name};try{await putStore('profiles',[user]);if(renaming)profiles=profiles.map(p=>p.id===profileId?user:p);else profiles.push(user);profileId=user.id;dirty=false;gradeFilter='';unitFilter='';$('search').value='';renderProfiles();renderTabs();await openPage(null);$('profileDialog').close();await putStore('settings',[{id:'activeProfile',value:profileId}])}catch{status('利用者を保存できませんでした')}};
 async function installFont(data){const face=new FontFace('DictionaryUD',data);await face.load();document.fonts.add(face);$('fontStatus').textContent='設定した教科書体を使用中（この端末）'}
 $('fontButton').onclick=()=>$('fontFile').click();$('fontFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(!db||file.size>30000000)throw Error();const data=await file.arrayBuffer();await installFont(data);await putStore('settings',[{id:'udFont',data}]);status('教科書体をこの端末に設定しました')}catch{status('フォントを設定できませんでした。TTF・OTF・WOFFファイルを選んでください')}};
-async function makePrint(pages){await flushSave();if(dirty){alert('漢字が入っていない書きかけは印刷できません。漢字を１字入れてください。');return}if(!pages.length){status('印刷するページがありません');return}const area=$('printArea');area.replaceChildren();for(const p of pages){const sheet=document.createElement('article');sheet.className='printPage';const title=document.createElement('h1');title.textContent=profileName()+' の漢字じてん';const meta=document.createElement('div');meta.className='printMeta';meta.textContent=[p.yomi,p.grade,p.unit,p.stamped?'○おぼえた':''].filter(Boolean).join(' ／ ');const top=document.createElement('div');top.className='printTop';const kanji=document.createElement('div');kanji.className='printKanji';kanji.textContent=p.kanji;const picture=document.createElement('canvas');picture.width=1000;picture.height=720;const pc=picture.getContext('2d');for(const s of p.strokes){pc.save();pc.globalCompositeOperation=s.erase?'destination-out':'source-over';pc.strokeStyle=pc.fillStyle=s.color;pc.lineWidth=s.width;pc.lineJoin=pc.lineCap='round';pc.beginPath();if(s.points.length===1){pc.arc(...s.points[0],s.width/2,0,Math.PI*2);pc.fill()}else{pc.moveTo(...s.points[0]);s.points.slice(1).forEach(a=>pc.lineTo(...a));pc.stroke()}pc.restore()}const img=document.createElement('img');img.className='printArt';img.alt='自分で描いた絵';img.src=(p.samplePic&&!(p.strokes&&p.strokes.length))?p.samplePic:picture.toDataURL();top.append(kanji,img);const heading=document.createElement('h2');heading.textContent='いみ';const meaning=document.createElement('div');meaning.className='printMeaning'+(p.meaning.length>300?' long':'');meaning.textContent=p.meaning+(p.example?'\n\nつかいかた：'+p.example:'');sheet.append(title,meta,top,heading,meaning);area.append(sheet)}Promise.all([...area.querySelectorAll('img')].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>window.print()).catch(()=>status('印刷画面を開けませんでした'))}
+async function makePrint(pages){await flushSave();if(dirty){alert('漢字が入っていない書きかけは印刷できません。漢字を１字入れてください。');return}if(!pages.length){status('印刷するページがありません');return}const area=$('printArea');area.replaceChildren();for(const p of pages){const sheet=document.createElement('article');sheet.className='printPage';const title=document.createElement('h1');title.textContent=profileName()+' の漢字じてん';const meta=document.createElement('div');meta.className='printMeta';meta.textContent=[p.yomi,p.grade,p.unit,p.stamped?'○おぼえた':''].filter(Boolean).join(' ／ ');const top=document.createElement('div');top.className='printTop';const kanji=document.createElement('div');kanji.className='printKanji';kanji.textContent=p.kanji;const picture=document.createElement('canvas');picture.width=1000;picture.height=720;const pc=picture.getContext('2d');for(const s of p.strokes){pc.save();pc.globalCompositeOperation=s.erase?'destination-out':'source-over';pc.strokeStyle=pc.fillStyle=s.color;pc.lineWidth=s.width;pc.lineJoin=pc.lineCap='round';pc.beginPath();if(s.points.length===1){pc.arc(...s.points[0],s.width/2,0,Math.PI*2);pc.fill()}else{pc.moveTo(...s.points[0]);s.points.slice(1).forEach(a=>pc.lineTo(...a));pc.stroke()}pc.restore()}const img=document.createElement('img');img.className='printArt';img.alt='自分で描いた絵';img.src=(p.samplePic&&!(p.strokes&&p.strokes.length))?p.samplePic:picture.toDataURL();top.append(kanji,img);const heading=document.createElement('h2');heading.textContent='いみ';const meaning=document.createElement('div');meaning.className='printMeaning'+(p.meaning.length>300?' long':'');meaning.textContent=p.meaning+(p.example?'\n\nつかいかた：'+p.example:'')+((p.notes&&p.notes.length)?'\n\nふせん：'+p.notes.map(n=>n.text).join(' ／ '):'');sheet.append(title,meta,top,heading,meaning);area.append(sheet)}Promise.all([...area.querySelectorAll('img')].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>window.print()).catch(()=>status('印刷画面を開けませんでした'))}
 $('printCurrent').onclick=()=>makePrint(records.filter(p=>p.id===current&&p.profileId===profileId));$('printList').onclick=()=>makePrint(filtered());
 
 $('renameProfile').onclick=()=>{if(!db||!mayLeave())return;renaming=true;$('profileName').value=profileName();$('profileDialog').querySelector('h2').textContent='名前を変更';$('profileDialog').showModal();$('profileName').focus()};
@@ -443,25 +495,25 @@ let bookId=null;
 function svgScene(inner){return "data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380"><rect width="600" height="380" fill="#fffdf6"/>'+inner+'</svg>');}
 const SAMPLE_PAGES=[
  {kanji:"山",yomi:"やま",grade:"１年",meaning:"地面が たかく もりあがった ところ。のぼると、とおくまで 見える。",example:"山に のぼる",
-  pic:svgScene('<circle cx="490" cy="80" r="42" fill="#f6c453"/><path d="M40 330 L230 110 L330 230 L420 140 L570 330 Z" fill="#7fae7a"/><path d="M230 110 L268 152 L244 166 L230 150 L214 166 L196 150 Z" fill="#ffffff"/><path d="M420 140 L448 172 L428 182 L418 168 L404 180 L392 168 Z" fill="#ffffff"/>')},
+  pic:svgScene('<circle cx="488" cy="78" r="40" fill="#f6c453"/><g stroke="#f6c453" stroke-width="7" stroke-linecap="round"><path d="M488 16 v-8"/><path d="M548 40 l8 -8"/><path d="M428 40 l-8 -8"/></g><g fill="#ffffff" opacity=".9"><ellipse cx="120" cy="70" rx="62" ry="22"/><ellipse cx="162" cy="56" rx="42" ry="18"/></g><path d="M-10 340 L210 96 L330 236 L430 128 L610 340 Z" fill="#6f9e6a"/><path d="M60 340 L250 150 L360 262 L470 176 L610 340 Z" fill="#87b87e" opacity=".85"/><path d="M210 96 L252 142 L228 158 L210 140 L192 158 L172 140 Z" fill="#ffffff"/><path d="M430 128 L462 162 L442 174 L430 158 L416 172 L402 158 Z" fill="#ffffff"/><path d="M286 340 q14 -60 -6 -104 q40 34 34 104 Z" fill="#e8d9b0"/><g fill="#4c8552"><path d="M96 330 l20 -52 l20 52 Z"/><path d="M470 332 l18 -46 l18 46 Z"/><path d="M512 336 l14 -36 l14 36 Z"/></g><rect y="336" width="600" height="44" fill="#b9d69a"/><g fill="#f2a7bb"><circle cx="150" cy="352" r="6"/><circle cx="420" cy="358" r="6"/><circle cx="540" cy="350" r="6"/></g>')},
  {kanji:"川",yomi:"かわ",grade:"１年",meaning:"水が ながれて いく ところ。さかなも いる。",example:"川で あそぶ",
-  pic:svgScene('<path d="M0 90 Q150 40 300 90 T600 90 L600 380 L0 380 Z" fill="#bfe0ee"/><path d="M0 160 Q150 110 300 160 T600 160" stroke="#5b9bc4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M0 250 Q150 200 300 250 T600 250" stroke="#5b9bc4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M180 300 q40 -34 84 0 q-44 34 -84 0" fill="#f2a65a"/><circle cx="238" cy="296" r="5" fill="#333"/>')},
+  pic:svgScene('<rect width="600" height="120" fill="#dff2fb"/><circle cx="86" cy="52" r="30" fill="#f6c453"/><path d="M0 118 Q160 78 320 112 T600 104 L600 380 L0 380 Z" fill="#a8d4ea"/><path d="M0 150 Q150 108 300 148 T600 142" stroke="#5b9bc4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 232 Q150 190 300 230 T600 224" stroke="#7fc4e8" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 316 Q150 276 300 314 T600 308" stroke="#5b9bc4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M150 118 q150 -64 300 0 l0 22 q-150 -56 -300 0 Z" fill="#c98a5a"/><g stroke="#a86a3e" stroke-width="7"><path d="M196 96 v34"/><path d="M300 78 v40"/><path d="M404 96 v34"/></g><g><path d="M176 286 q44 -38 92 0 q-48 38 -92 0" fill="#f2a65a"/><path d="M268 286 l34 -22 v44 Z" fill="#e07b39"/><circle cx="206" cy="282" r="5" fill="#333"/></g><g><path d="M420 196 q32 -26 66 0 q-34 26 -66 0" fill="#f7c8da"/><circle cx="442" cy="193" r="4" fill="#333"/></g><g stroke="#5d9463" stroke-width="7" stroke-linecap="round"><path d="M52 380 q-6 -70 8 -118"/><path d="M84 380 q2 -60 18 -100"/><path d="M540 380 q6 -66 -6 -112"/></g><ellipse cx="120" cy="356" rx="42" ry="16" fill="#c9c2b4"/><ellipse cx="486" cy="350" rx="52" ry="18" fill="#c9c2b4"/>')},
  {kanji:"森",yomi:"もり",grade:"１年",meaning:"木が たくさん あつまった ところ。鳥の こえが きこえる。",example:"森の なか",
-  pic:svgScene('<g><rect x="118" y="240" width="22" height="90" fill="#8a5a3b"/><circle cx="129" cy="190" r="78" fill="#5d9463"/></g><g><rect x="288" y="210" width="26" height="120" fill="#8a5a3b"/><circle cx="301" cy="150" r="92" fill="#4c8552"/></g><g><rect x="458" y="240" width="22" height="90" fill="#8a5a3b"/><circle cx="469" cy="190" r="78" fill="#6fa877"/></g><rect y="330" width="600" height="50" fill="#cfe3bd"/>')},
+  pic:svgScene('<rect width="600" height="380" fill="#eef6df"/><circle cx="520" cy="56" r="30" fill="#f6c453"/><g><rect x="96" y="238" width="24" height="96" fill="#8a5a3b"/><circle cx="108" cy="182" r="80" fill="#6fa877"/><circle cx="70" cy="214" r="46" fill="#87b87e"/><circle cx="148" cy="212" r="48" fill="#5d9463"/></g><g><rect x="288" y="206" width="28" height="128" fill="#7a4e30"/><circle cx="302" cy="140" r="96" fill="#4c8552"/><circle cx="250" cy="182" r="56" fill="#5d9463"/><circle cx="356" cy="180" r="58" fill="#6fa877"/></g><g><rect x="466" y="240" width="22" height="94" fill="#8a5a3b"/><circle cx="477" cy="188" r="74" fill="#7fae7a"/><circle cx="442" cy="218" r="42" fill="#87b87e"/></g><g fill="#e4572e"><circle cx="268" cy="118" r="8"/><circle cx="330" cy="160" r="8"/><circle cx="108" cy="176" r="7"/></g><path d="M168 84 q16 -18 34 0 q18 -18 34 0" stroke="#4c7a4f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M392 64 q12 -14 26 0 q14 -14 26 0" stroke="#4c7a4f" stroke-width="5" fill="none" stroke-linecap="round"/><rect y="330" width="600" height="50" fill="#b9d69a"/><path d="M196 344 a20 17 0 0 1 40 0 Z" fill="#d96a5a"/><rect x="209" y="344" width="14" height="16" fill="#fff3e0"/><circle cx="208" cy="334" r="4" fill="#fff"/><circle cx="226" cy="330" r="4" fill="#fff"/><g stroke="#5d9463" stroke-width="6" stroke-linecap="round"><path d="M60 362 q4 -22 14 -32"/><path d="M520 364 q-2 -20 -12 -30"/><path d="M404 366 q4 -18 12 -26"/></g><g fill="#f2a7bb"><circle cx="150" cy="356" r="6"/><circle cx="452" cy="352" r="6"/></g>')},
  {kanji:"雨",yomi:"あめ",grade:"１年",meaning:"空から 水の つぶが おちて くる こと。かさを さす。",example:"雨が ふる",
-  pic:svgScene('<ellipse cx="300" cy="105" rx="170" ry="62" fill="#aebfd0"/><ellipse cx="200" cy="125" rx="110" ry="48" fill="#c3d2e0"/><g stroke="#5b9bc4" stroke-width="9" stroke-linecap="round"><path d="M170 210 l-18 44"/><path d="M260 220 l-18 44"/><path d="M350 210 l-18 44"/><path d="M440 220 l-18 44"/><path d="M215 290 l-18 44"/><path d="M305 300 l-18 44"/><path d="M395 290 l-18 44"/></g>')},
+  pic:svgScene('<rect width="600" height="380" fill="#e8f1f8"/><ellipse cx="300" cy="100" rx="180" ry="64" fill="#9fb4c8"/><ellipse cx="196" cy="124" rx="118" ry="50" fill="#b7c9da"/><ellipse cx="404" cy="122" rx="112" ry="48" fill="#aebfd0"/><circle cx="252" cy="86" r="10" fill="#ffffff" opacity=".7"/><circle cx="356" cy="72" r="8" fill="#ffffff" opacity=".7"/><g stroke="#5b9bc4" stroke-width="9" stroke-linecap="round"><path d="M150 196 l-20 48"/><path d="M240 208 l-20 48"/><path d="M330 196 l-20 48"/><path d="M420 208 l-20 48"/><path d="M195 276 l-20 48"/><path d="M285 288 l-20 48"/><path d="M375 276 l-20 48"/><path d="M465 288 l-20 48"/></g><ellipse cx="180" cy="352" rx="86" ry="16" fill="#bfe0ee"/><ellipse cx="180" cy="352" rx="44" ry="8" fill="none" stroke="#7fc4e8" stroke-width="5"/><ellipse cx="430" cy="358" rx="104" ry="17" fill="#bfe0ee"/><ellipse cx="430" cy="358" rx="54" ry="9" fill="none" stroke="#7fc4e8" stroke-width="5"/><g><ellipse cx="452" cy="316" rx="34" ry="26" fill="#7fae7a"/><circle cx="432" cy="294" r="13" fill="#7fae7a"/><circle cx="472" cy="294" r="13" fill="#7fae7a"/><circle cx="432" cy="292" r="5" fill="#333"/><circle cx="472" cy="292" r="5" fill="#333"/><path d="M438 318 q14 10 28 0" stroke="#3d5a3a" stroke-width="5" fill="none" stroke-linecap="round"/></g>')},
  {kanji:"花",yomi:"はな",grade:"１年",meaning:"植物の、色が ついて きれいに さく ところ。",example:"花が さく",
-  pic:svgScene('<path d="M300 360 C300 290 296 250 300 210" stroke="#5d9463" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M300 300 q-70 -6 -88 -58 q62 -4 88 58" fill="#7fae7a"/><g fill="#f2a7bb"><circle cx="300" cy="96" r="46"/><circle cx="226" cy="146" r="46"/><circle cx="374" cy="146" r="46"/><circle cx="252" cy="212" r="46"/><circle cx="348" cy="212" r="46"/></g><circle cx="300" cy="158" r="38" fill="#f6c453"/>')},
+  pic:svgScene('<rect width="600" height="380" fill="#fdf6e3"/><circle cx="92" cy="62" r="32" fill="#f6c453"/><path d="M300 372 C300 300 296 252 300 206" stroke="#5d9463" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M300 306 q-78 -8 -98 -64 q68 -6 98 64" fill="#7fae7a"/><path d="M302 282 q70 -16 84 -66 q-62 2 -84 66" fill="#87b87e"/><g fill="#f2a7bb"><circle cx="300" cy="88" r="48"/><circle cx="220" cy="140" r="48"/><circle cx="380" cy="140" r="48"/><circle cx="248" cy="210" r="48"/><circle cx="352" cy="210" r="48"/></g><g fill="#f7c8da"><circle cx="300" cy="102" r="30"/><circle cx="238" cy="146" r="30"/><circle cx="362" cy="146" r="30"/></g><circle cx="300" cy="152" r="40" fill="#f6c453"/><g fill="#e8a13c"><circle cx="284" cy="140" r="5"/><circle cx="308" cy="132" r="5"/><circle cx="318" cy="160" r="5"/><circle cx="290" cy="168" r="5"/></g><g><ellipse cx="452" cy="96" rx="26" ry="18" fill="#f6c453"/><path d="M442 80 v32 M458 78 v36" stroke="#8a5a3b" stroke-width="7"/><ellipse cx="440" cy="66" rx="18" ry="11" fill="#ffffff" opacity=".85"/><ellipse cx="466" cy="64" rx="16" ry="10" fill="#ffffff" opacity=".85"/></g><g><ellipse cx="128" cy="150" rx="24" ry="34" fill="#b48ec9" transform="rotate(-24 128 150)"/><ellipse cx="176" cy="150" rx="24" ry="34" fill="#c9a8dd" transform="rotate(24 176 150)"/><rect x="147" y="126" width="10" height="52" rx="5" fill="#5a3d6e"/></g><rect y="356" width="600" height="24" fill="#cfe3bd"/><g><circle cx="120" cy="338" r="16" fill="#ff8fa3"/><circle cx="120" cy="338" r="7" fill="#fff3a6"/><circle cx="486" cy="340" r="15" fill="#b48ec9"/><circle cx="486" cy="340" r="6" fill="#fff3a6"/></g>')},
 ];
 const THEMES=['forest','skysea','toybox','sweets','blocks','simple'];
 const THEME_MIGRATE={stationery:'toybox',paper:'forest',library:'simple'};
 const THEME_DECOS={
-forest:'<svg viewBox="0 0 120 72"><ellipse cx="60" cy="66" rx="56" ry="7" fill="#cfe3bd"/><rect x="24" y="34" width="6" height="30" fill="#8a5a3b"/><circle cx="27" cy="26" r="19" fill="#5d9463"/><rect x="82" y="40" width="5" height="24" fill="#8a5a3b"/><circle cx="84" cy="33" r="15" fill="#7fae7a"/><path d="M48 62 a9 8 0 0 1 18 0 Z" fill="#d96a5a"/><rect x="54" y="62" width="6" height="7" fill="#fff3e0"/><circle cx="53" cy="57" r="1.8" fill="#fff"/><circle cx="61" cy="55" r="1.8" fill="#fff"/><g><ellipse cx="100" cy="34" rx="4" ry="11" fill="#f3e6d8"/><ellipse cx="110" cy="34" rx="4" ry="11" fill="#f3e6d8"/><circle cx="105" cy="50" r="11" fill="#fbf3e6"/><circle cx="101" cy="49" r="1.7" fill="#333"/><circle cx="109" cy="49" r="1.7" fill="#333"/><ellipse cx="105" cy="54" rx="2.4" ry="1.8" fill="#f2a7bb"/></g><path d="M96 14 q5 -6 10 0 q5 -6 10 0" stroke="#4c7a4f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
-skysea:'<svg viewBox="0 0 120 72"><circle cx="22" cy="16" r="10" fill="#f6c453"/><g fill="#ffffff"><ellipse cx="66" cy="18" rx="24" ry="10"/><ellipse cx="84" cy="13" rx="16" ry="9"/></g><path d="M4 48 q14 -10 28 0 t28 0 t28 0 t28 0" stroke="#5b9bc4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 63 q14 -10 28 0 t28 0 t28 0 t28 0" stroke="#7fc4e8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 38 q12 -10 26 0 q-14 10 -26 0" fill="#f2a65a"/><circle cx="102" cy="36" r="2" fill="#333"/></svg>',
-toybox:'<svg viewBox="0 0 120 72"><circle cx="30" cy="44" r="20" fill="#ff8fa3"/><path d="M12 34 a20 20 0 0 1 36 0 l-18 10 Z" fill="#ffd34d"/><path d="M12 54 a20 20 0 0 0 36 0 l-18 -10 Z" fill="#2e9db8"/><path d="M78 8 l5 12 13 1 -10 9 3 13 -11 -7 -11 7 3 -13 -10 -9 13 -1 Z" fill="#ffd34d" stroke="#f2b705" stroke-width="2"/><rect x="66" y="48" width="20" height="18" rx="3" fill="#7fae7a"/><rect x="88" y="48" width="20" height="18" rx="3" fill="#b48ec9"/></svg>',
-sweets:'<svg viewBox="0 0 120 72"><circle cx="28" cy="26" r="16" fill="#f7a8c4"/><path d="M16 18 a16 16 0 0 1 24 8 a10 10 0 0 1 -16 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="40" width="4" height="26" fill="#e8c39a"/><path d="M62 44 h34 l-5 22 h-24 Z" fill="#f2c94c"/><path d="M60 44 a10 10 0 0 1 8 -12 a12 12 0 0 1 22 0 a10 10 0 0 1 8 12 Z" fill="#fff5f8"/><circle cx="79" cy="26" r="6" fill="#d6336c"/></svg>',
-blocks:'<svg viewBox="0 0 120 72"><rect x="14" y="38" width="30" height="28" rx="4" fill="#e4572e" stroke="#333" stroke-width="2.5"/><circle cx="29" cy="52" r="8" fill="#fff"/><rect x="46" y="38" width="30" height="28" rx="4" fill="#2e86b8" stroke="#333" stroke-width="2.5"/><path d="M61 45 l8 14 h-16 Z" fill="#fff"/><rect x="30" y="8" width="30" height="28" rx="4" fill="#ffd34d" stroke="#333" stroke-width="2.5"/><path d="M45 14 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1 Z" fill="#e4572e"/><rect x="84" y="50" width="26" height="16" rx="4" fill="#7fae7a" stroke="#333" stroke-width="2.5"/></svg>',
-simple:'<svg viewBox="0 0 120 72"><path d="M20 64 C40 44 70 30 104 22" stroke="#8a9a7b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M44 48 q-2 -14 10 -20 q2 14 -10 20" fill="#a8bf97"/><path d="M72 34 q0 -14 12 -18 q0 14 -12 18" fill="#8a9a7b"/></svg>'};
+forest:'<svg viewBox="0 0 120 72"><ellipse cx="60" cy="67" rx="57" ry="6" fill="#cfe3bd"/><circle cx="104" cy="12" r="7" fill="#f6c453"/><rect x="18" y="36" width="6" height="28" fill="#8a5a3b"/><circle cx="21" cy="27" r="18" fill="#5d9463"/><circle cx="10" cy="36" r="10" fill="#7fae7a"/><circle cx="32" cy="36" r="11" fill="#4c8552"/><rect x="76" y="42" width="5" height="22" fill="#8a5a3b"/><circle cx="78" cy="34" r="14" fill="#7fae7a"/><circle cx="70" cy="41" r="8" fill="#87b87e"/><path d="M42 64 a10 9 0 0 1 20 0 Z" fill="#d96a5a"/><rect x="48" y="64" width="7" height="7" fill="#fff3e0"/><circle cx="48" cy="58" r="2" fill="#fff"/><circle cx="57" cy="56" r="2" fill="#fff"/><g><ellipse cx="98" cy="30" rx="4" ry="12" fill="#f3e6d8"/><ellipse cx="109" cy="30" rx="4" ry="12" fill="#f3e6d8"/><ellipse cx="98" cy="31" rx="1.8" ry="8" fill="#f7c8da"/><ellipse cx="109" cy="31" rx="1.8" ry="8" fill="#f7c8da"/><ellipse cx="103" cy="56" rx="12" ry="10" fill="#fbf3e6"/><circle cx="103" cy="45" r="10" fill="#fbf3e6"/><circle cx="99" cy="44" r="1.7" fill="#333"/><circle cx="107" cy="44" r="1.7" fill="#333"/><ellipse cx="103" cy="48" rx="2.4" ry="1.8" fill="#f2a7bb"/></g><path d="M40 14 q5 -6 10 0 q5 -6 10 0" stroke="#4c7a4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#f2a7bb"><circle cx="38" cy="66" r="2.6"/><circle cx="68" cy="67" r="2.6"/></g></svg>',
+skysea:'<svg viewBox="0 0 120 72"><circle cx="20" cy="15" r="10" fill="#f6c453"/><g stroke="#f6c453" stroke-width="2.6" stroke-linecap="round"><path d="M20 1 v4"/><path d="M34 6 l-3 3"/><path d="M6 6 l3 3"/></g><g fill="#ffffff"><ellipse cx="66" cy="17" rx="25" ry="10"/><ellipse cx="85" cy="12" rx="16" ry="9"/><ellipse cx="50" cy="12" rx="13" ry="8"/></g><path d="M96 26 q4 -5 9 0 q5 -5 9 0" stroke="#2e86b8" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M2 46 q14 -11 28 0 t28 0 t28 0 t28 0" stroke="#5b9bc4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M2 61 q14 -11 28 0 t28 0 t28 0 t28 0" stroke="#7fc4e8" stroke-width="5" fill="none" stroke-linecap="round"/><g><path d="M80 36 q13 -11 28 0 q-15 11 -28 0" fill="#f2a65a"/><path d="M108 36 l9 -7 v14 Z" fill="#e07b39"/><circle cx="90" cy="34" r="2.2" fill="#333"/></g><g fill="#ffffff" opacity=".8"><circle cx="34" cy="38" r="2.6"/><circle cx="44" cy="32" r="2"/></g><path d="M14 58 l10 -16 l10 16 Z" fill="#ffffff"/><rect x="12" y="58" width="24" height="5" rx="2" fill="#c98a5a"/></svg>',
+toybox:'<svg viewBox="0 0 120 72"><circle cx="28" cy="42" r="21" fill="#ff8fa3"/><path d="M9 31 a21 21 0 0 1 38 0 l-19 11 Z" fill="#ffd34d"/><path d="M9 53 a21 21 0 0 0 38 0 l-19 -11 Z" fill="#2e9db8"/><circle cx="28" cy="42" r="5" fill="#fff"/><path d="M82 4 l5 12 13 1 -10 9 3 13 -11 -7 -11 7 3 -13 -10 -9 13 -1 Z" fill="#ffd34d" stroke="#f2b705" stroke-width="2"/><circle cx="82" cy="21" r="3" fill="#fff3a6"/><rect x="58" y="46" width="22" height="20" rx="3" fill="#7fae7a"/><text x="69" y="61" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold">あ</text><rect x="82" y="46" width="22" height="20" rx="3" fill="#b48ec9"/><circle cx="93" cy="56" r="6" fill="#fff"/><path d="M104 30 q8 -8 14 0 q-7 8 -14 0" fill="#7fc4e8"/><g fill="#ff8fa3"><circle cx="52" cy="14" r="3"/><circle cx="108" cy="42" r="3"/></g></svg>',
+sweets:'<svg viewBox="0 0 120 72"><circle cx="26" cy="24" r="17" fill="#f7a8c4"/><path d="M14 16 a17 17 0 0 1 25 8 a11 11 0 0 1 -17 9" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect x="24" y="39" width="4.5" height="28" rx="2" fill="#e8c39a"/><path d="M60 46 h36 l-5 22 h-26 Z" fill="#f2c94c"/><path d="M66 48 l3 18 M78 48 v18 M90 48 l-3 18" stroke="#e0a83c" stroke-width="2.4"/><path d="M58 46 a11 11 0 0 1 9 -13 a13 13 0 0 1 24 0 a11 11 0 0 1 9 13 Z" fill="#fff5f8"/><circle cx="79" cy="27" r="6.5" fill="#d6336c"/><path d="M79 21 q3 -6 8 -7" stroke="#5d9463" stroke-width="2.4" fill="none" stroke-linecap="round"/><g><circle cx="106" cy="52" r="11" fill="#c98a5a"/><circle cx="102" cy="48" r="2.2" fill="#6b4226"/><circle cx="110" cy="55" r="2.2" fill="#6b4226"/><circle cx="108" cy="46" r="2" fill="#6b4226"/></g><g fill="#f7c8da"><circle cx="48" cy="12" r="3"/><circle cx="104" cy="14" r="3.4"/></g></svg>',
+blocks:'<svg viewBox="0 0 120 72"><rect x="10" y="40" width="32" height="28" rx="4" fill="#e4572e" stroke="#333" stroke-width="2.5"/><circle cx="26" cy="54" r="8.5" fill="#fff"/><rect x="44" y="40" width="32" height="28" rx="4" fill="#2e86b8" stroke="#333" stroke-width="2.5"/><path d="M60 47 l9 15 h-18 Z" fill="#fff"/><rect x="27" y="9" width="32" height="29" rx="4" fill="#ffd34d" stroke="#333" stroke-width="2.5"/><path d="M43 15 l3.4 7.6 8 1 -5.8 5.4 1.4 8 -7 -4 -7 4 1.4 -8 -5.8 -5.4 8 -1 Z" fill="#e4572e"/><rect x="80" y="52" width="32" height="16" rx="4" fill="#7fae7a" stroke="#333" stroke-width="2.5"/><rect x="86" y="28" width="22" height="22" rx="4" fill="#b48ec9" stroke="#333" stroke-width="2.5"/><text x="97" y="45" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">字</text><circle cx="104" cy="12" r="7" fill="#ff8fa3" stroke="#333" stroke-width="2.2"/></svg>',
+simple:'<svg viewBox="0 0 120 72"><path d="M16 66 C38 44 70 28 106 20" stroke="#8a9a7b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M42 50 q-3 -15 10 -22 q3 15 -10 22" fill="#a8bf97"/><path d="M70 36 q-1 -15 12 -20 q1 15 -12 20" fill="#8a9a7b"/><path d="M92 27 q2 -12 13 -15 q-1 13 -13 15" fill="#b9cba6"/><circle cx="30" cy="60" r="2.4" fill="#c9a86a"/></svg>'};
 function paintDecos(){const t=document.documentElement.dataset.theme;document.querySelectorAll('.themeDeco').forEach(d=>d.innerHTML=THEME_DECOS[t]||'')}
 function applyTheme(t){if(THEME_MIGRATE[t])t=THEME_MIGRATE[t];if(!THEMES.includes(t))t='forest';document.documentElement.dataset.theme=t;const s=$('themeSelect');if(s)s.value=t;paintDecos();try{localStorage.setItem('watashi-kanji-theme',t)}catch(e){}}
 $('themeSelect').onchange=async()=>{applyTheme($('themeSelect').value);if(db)try{await putStore('settings',[{id:'theme',value:document.documentElement.dataset.theme}])}catch(e){}};
@@ -506,10 +558,14 @@ function renderBook(dir){
   left.append(yomi,k,meta);
   if(p.stamped){const st=document.createElement('div');st.className='stampMark';st.innerHTML='<b>○</b><span>おぼえた</span>';left.append(st)}
   const deco=document.createElement('div');deco.className='themeDeco';deco.setAttribute('aria-hidden','true');deco.innerHTML=THEME_DECOS[document.documentElement.dataset.theme]||'';left.append(deco);
+  for(const side of ['l','r']){const eh=document.createElement('div');eh.className='edgeHint '+side;eh.setAttribute('aria-hidden','true');spread.append(eh)}
+  if(bookmarkId===p.id){const rib=document.createElement('div');rib.className='bookmarkRibbon';rib.textContent='しおり';spread.append(rib)}
   const la=document.createElement('div');la.className='bookActions';
   const stampBtn=document.createElement('button');stampBtn.textContent=p.stamped?'印を けす':'○ おぼえた印を おす';
   stampBtn.onclick=async()=>{p.stamped=!p.stamped;p.updated=Date.now();try{await writePages([p])}catch(e){}if(current===p.id){stamped=p.stamped;syncStampToggle()}renderBook();renderList()};
-  la.append(stampBtn);left.append(la);
+  const bmBtn=document.createElement('button');bmBtn.id='bookmarkToggle';bmBtn.textContent=bookmarkId===p.id?'🔖 しおりを はずす':'🔖 しおりを はさむ';
+  bmBtn.onclick=()=>setBookmark(bookmarkId===p.id?null:p.id);
+  la.append(stampBtn,bmBtn);left.append(la);
   const right=document.createElement('div');right.className='bookPage right';
   const cv=document.createElement('canvas');cv.width=1000;cv.height=720;const cx=cv.getContext('2d');
   for(const s of p.strokes||[]){cx.save();cx.globalCompositeOperation=s.erase?'destination-out':'source-over';cx.strokeStyle=cx.fillStyle=s.color;cx.lineWidth=s.width;cx.lineJoin=cx.lineCap='round';cx.beginPath();if(s.points.length===1){cx.arc(s.points[0][0],s.points[0][1],s.width/2,0,Math.PI*2);cx.fill()}else{cx.moveTo(s.points[0][0],s.points[0][1]);s.points.slice(1).forEach(a=>cx.lineTo(a[0],a[1]));cx.stroke()}cx.restore()}
@@ -518,9 +574,13 @@ function renderBook(dir){
   const mean=document.createElement('div');mean.className='bookMeaning'+(p.meaning?'':' empty');mean.textContent=p.meaning||'意味は これから書こう。';
   right.append(img,mean);
   if(p.example){const ex=document.createElement('div');ex.className='bookExample';ex.append(document.createTextNode('つかいかた：'));const b=document.createElement('b');b.textContent=p.example;ex.append(b);right.append(ex)}
+  const sw=document.createElement('div');sw.className='stickyWrap';
+  (p.notes||[]).forEach((n,ni)=>{const st=document.createElement('button');st.className='sticky '+(n.color||'yellow');st.textContent=n.text;st.title='付箋を直す';st.onclick=()=>openStickyEditor(p,ni);sw.append(st)});
+  right.append(sw);
   const ra=document.createElement('div');ra.className='bookActions';
   const yetBtn=document.createElement('button');yetBtn.textContent='つぎの まだの字へ';yetBtn.onclick=()=>nextYet(p.id);
-  ra.append(yetBtn);right.append(ra);
+  const addSticky=document.createElement('button');addSticky.id='addStickyBtn';addSticky.textContent='📌 付箋を はる';addSticky.onclick=()=>openStickyEditor(p,-1);
+  ra.append(yetBtn,addSticky);right.append(ra);
   spread.append(left,right);
   $('pageNum').textContent=(i+1)+' / '+pages.length+' ページ';
   $('prevPage').disabled=i<=0;$('nextPage').disabled=i>=pages.length-1;$('editThis').disabled=false;
@@ -550,7 +610,9 @@ function renderIndex(pages,cur){
     const y=document.createElement('span');y.className='y';y.textContent=p.yomi||'';
     const m=document.createElement('span');m.className='m';m.textContent=p.meaning||'意味は これから';
     const g=document.createElement('span');g.className='g';g.textContent=[p.grade,p.unit,p.sample?'見本':''].filter(Boolean).join(' ／ ');
-    b.append(dot,k,y,m,g);
+    const pin=document.createElement('span');pin.className='pin';pin.textContent=(p.notes&&p.notes.length)?'📌'+p.notes.length:'';pin.title='付箋があります';
+    const bm=document.createElement('span');bm.className='pin';bm.textContent=bookmarkId===p.id?'🔖':'';bm.title='しおりのページ';
+    b.append(dot,k,y,m,pin,bm,g);
     b.onclick=()=>{bookId=p.id;renderBook(i>cur?1:-1)};
     panel.append(b);
   });
@@ -571,9 +633,138 @@ $('nextPage').onclick=()=>flip(1);
 $('indexToggle').onclick=()=>{const p=$('indexPanel');const open=p.classList.toggle('open');$('indexToggle').setAttribute('aria-expanded',String(open));if(open)renderBook()};
 $('editThis').onclick=async()=>{const p=bookPages().find(x=>x.id===bookId);if(!p)return;setMode('edit');await openPage(p)};
 $('bookSearch').oninput=()=>{$('search').value=$('bookSearch').value;renderList();renderBook()};
-let swipeX=null;
-$('bookSpread').addEventListener('pointerdown',e=>{swipeX=e.clientX});
-$('bookSpread').addEventListener('pointerup',e=>{if(swipeX===null)return;const dx=e.clientX-swipeX;swipeX=null;if(dx<=-50)flip(1);else if(dx>=50)flip(-1)});
+/* ===== v5: finger flip (drag the page edge) ===== */
+let dragFlip=null;
+function leafFace(cls,page){const f=document.createElement('div');f.className='face '+cls;
+  if(page){const y=document.createElement('div');y.className='leafYomi';y.textContent=page.yomi||'';
+  const k=document.createElement('div');k.className='leafKanji';k.textContent=page.kanji;f.append(y,k)}
+  const sh=document.createElement('div');sh.className='leafShade';f.append(sh);return f}
+$('bookSpread').addEventListener('pointerdown',e=>{
+  if(dragFlip||e.button>0)return;
+  if(e.target.closest('button,textarea,input,select,a,.stickyEditor'))return;
+  const spread=$('bookSpread'),rect=spread.getBoundingClientRect();
+  const x=e.clientX-rect.left,edge=rect.width*0.38;
+  const pages=bookPages();if(pages.length<2)return;
+  const i=bookIndex(pages);
+  let dir=0;
+  if(x>rect.width-edge&&i<pages.length-1)dir=1;
+  else if(x<edge&&i>0)dir=-1;
+  else{dragFlip={swipeOnly:true,x0:e.clientX,id:e.pointerId};return}
+  const cur=pages[i],tgt=pages[i+dir];
+  const under=document.createElement('div');under.className='flipUnder '+(dir>0?'next':'prev');
+  const uy=document.createElement('div');uy.className='leafYomi';uy.textContent=tgt.yomi||'';
+  const uk=document.createElement('div');uk.className='leafKanji';uk.textContent=tgt.kanji;under.append(uy,uk);
+  const leaf=document.createElement('div');leaf.className='flipLeaf '+(dir>0?'next':'prev');
+  leaf.append(leafFace('front',cur),leafFace('back',tgt));
+  spread.append(under,leaf);
+  dragFlip={dir,x0:e.clientX,id:e.pointerId,leaf,under,width:rect.width,progress:0,t0:performance.now(),lastX:e.clientX,lastT:performance.now(),vel:0};
+  spread.classList.add('dragging');
+  try{spread.setPointerCapture(e.pointerId)}catch(err){}
+  e.preventDefault();
+});
+$('bookSpread').addEventListener('pointermove',e=>{
+  if(!dragFlip||dragFlip.swipeOnly||e.pointerId!==dragFlip.id)return;
+  const dx=e.clientX-dragFlip.x0;
+  const raw=dragFlip.dir>0?-dx:dx;
+  const p=Math.max(0,Math.min(1,raw/(dragFlip.width*0.42)));
+  dragFlip.progress=p;
+  const now=performance.now();
+  if(now>dragFlip.lastT)dragFlip.vel=(e.clientX-dragFlip.lastX)/(now-dragFlip.lastT);
+  dragFlip.lastX=e.clientX;dragFlip.lastT=now;
+  const angle=(dragFlip.dir>0?-180:180)*p;
+  dragFlip.leaf.style.transform='rotateY('+angle+'deg)';
+  dragFlip.leaf.querySelectorAll('.leafShade').forEach(sh=>sh.style.opacity=String(Math.sin(p*Math.PI)*0.9));
+  e.preventDefault();
+});
+function endDragFlip(e,cancelled){
+  if(!dragFlip||e.pointerId!==dragFlip.id)return;
+  const d=dragFlip;dragFlip=null;
+  const spread=$('bookSpread');spread.classList.remove('dragging');
+  if(d.swipeOnly){if(!cancelled){const dx=e.clientX-d.x0;if(dx<=-50)flip(1);else if(dx>=50)flip(-1)}return}
+  const freshVel=performance.now()-d.lastT<90?d.vel:0;const fling=d.dir>0?freshVel<-0.45:freshVel>0.45;
+  const go=!cancelled&&(d.progress>0.32||fling);
+  const target=go?(d.dir>0?-180:180):0;
+  d.leaf.style.transition='transform .24s ease-out';
+  requestAnimationFrame(()=>{d.leaf.style.transform='rotateY('+target+'deg)'});
+  setTimeout(()=>{if(go)flip(d.dir);else{d.leaf.remove();d.under.remove()}},250);
+}
+$('bookSpread').addEventListener('pointerup',e=>endDragFlip(e,false));
+$('bookSpread').addEventListener('pointercancel',e=>endDragFlip(e,true));
+$('bookSpread').addEventListener('contextmenu',e=>e.preventDefault());
+/* ===== v5: bookmark (per profile) + sticky notes ===== */
+let bookmarkId=null,bookmarkProfile=null;
+async function loadBookmark(){
+  if(bookmarkProfile===profileId)return;
+  bookmarkProfile=profileId;bookmarkId=null;
+  try{bookmarkId=localStorage.getItem('watashi-kanji-bookmark-'+profileId)||null}catch(e){}
+  if(db){try{const rec=await request(db.transaction('settings').objectStore('settings').get('bookmark-'+profileId));
+    if(rec&&rec.value!==undefined)bookmarkId=rec.value||null}catch(e){}}
+  if(bookmarkId&&!records.some(r=>r.id===bookmarkId&&r.profileId===profileId))bookmarkId=null;
+  if(document.body.classList.contains('coverMode'))renderCover();
+  if(document.body.classList.contains('bookMode'))renderBook();
+}
+async function setBookmark(id){
+  bookmarkId=id;bookmarkProfile=profileId;
+  try{if(id)localStorage.setItem('watashi-kanji-bookmark-'+profileId,id);else localStorage.removeItem('watashi-kanji-bookmark-'+profileId)}catch(e){}
+  if(db)try{await putStore('settings',[{id:'bookmark-'+profileId,value:id}])}catch(e){}
+  status(id?'しおりを はさみました':'しおりを はずしました');
+  renderBook();renderCover();
+}
+$('bookmarkBtn').onclick=async()=>{
+  await loadBookmark();
+  if(!bookmarkId)return;
+  stampFilter='';syncStampChips();$('search').value='';$('bookSearch').value='';gradeFilter='';unitFilter='';
+  renderTabs();renderList();bookId=bookmarkId;setMode('book');
+};
+const STICKY_COLORS=['yellow','pink','blue','green'];
+function openStickyEditor(page,idx){
+  document.querySelector('.stickyEditor')?.remove();
+  const isNew=idx<0;
+  const note=isNew?{text:'',color:'yellow'}:{...page.notes[idx]};
+  const box=document.createElement('div');box.className='stickyEditor';
+  const ta=document.createElement('textarea');ta.value=note.text;ta.maxLength=200;ta.placeholder='付箋のメモ（例：あした たしかめる）';ta.setAttribute('aria-label','付箋のメモ');
+  const colors=document.createElement('div');colors.className='stickyColors';
+  const label=document.createElement('span');label.textContent='色：';colors.append(label);
+  for(const c of STICKY_COLORS){const b=document.createElement('button');b.className='sticky '+c;b.style.minWidth='34px';b.setAttribute('aria-label','付箋の色 '+c);
+    b.setAttribute('aria-pressed',String(note.color===c));
+    b.onclick=()=>{note.color=c;colors.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};
+    colors.append(b)}
+  const row=document.createElement('div');row.className='row';
+  const save=document.createElement('button');save.className='primary';save.textContent='付箋を はる';
+  save.onclick=async()=>{
+    const text=ta.value.trim();
+    if(!text){ta.focus();return}
+    page.notes=page.notes||[];
+    if(isNew)page.notes.push({id:uid(),text,color:note.color});
+    else page.notes[idx]={...page.notes[idx],text,color:note.color};
+    page.updated=Date.now();
+    try{await writePages([page])}catch(e){}
+    if(current===page.id)notes=structuredClone(page.notes);
+    status('付箋を はりました');renderBook();renderList();
+  };
+  row.append(save);
+  if(!isNew){const del=document.createElement('button');del.textContent='付箋を はがす';
+    del.onclick=async()=>{page.notes.splice(idx,1);page.updated=Date.now();
+      try{await writePages([page])}catch(e){}
+      if(current===page.id)notes=structuredClone(page.notes);
+      status('付箋を はがしました');renderBook();renderList()};
+    row.append(del)}
+  const cancel=document.createElement('button');cancel.textContent='やめる';cancel.onclick=()=>box.remove();
+  row.append(cancel);
+  box.append(ta,colors,row);
+  $('bookSpread').append(box);
+  ta.focus();
+}
+/* refresh sample pictures for existing sample pages (v5 richer art) */
+(function refreshSamplePics(n){
+  if(db&&records.length){
+    const byKanji={};SAMPLE_PAGES.forEach(x=>byKanji[x.kanji]=x.pic);
+    const stale=records.filter(r=>r.sample&&byKanji[r.kanji]&&r.samplePic!==byKanji[r.kanji]);
+    if(stale.length){stale.forEach(r=>r.samplePic=byKanji[r.kanji]);
+      writePages(stale).then(()=>{if(document.body.classList.contains('bookMode'))renderBook()}).catch(()=>{})}
+  }else if(n<40)setTimeout(()=>refreshSamplePics(n+1),250);
+})(0);
+(function waitBookmark(n){if(db&&profiles.length)loadBookmark();else if(n<40)setTimeout(()=>waitBookmark(n+1),250)})(0);
 document.addEventListener('keydown',e=>{
   if(!document.body.classList.contains('bookMode'))return;
   if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
@@ -597,6 +788,10 @@ function renderCover(){
   $('statPages').textContent=mine.length;
   $('statStamps').textContent=mine.filter(r=>r.stamped).length;
   $('ownerName').value=profileName()==='これまでの辞典'?'':profileName();
+  loadBookmark();
+  const bmPage=bookmarkId?mine.find(r=>r.id===bookmarkId):null;
+  $('bookmarkBtn').hidden=!bmPage;
+  if(bmPage)$('bookmarkBtn').textContent='🔖 しおりのページへ（'+bmPage.kanji+'）';
   $('removeSamplesBtn').hidden=!mine.some(r=>r.sample);
   $('addSamplesBtn').hidden=mine.some(r=>r.sample);
 }
