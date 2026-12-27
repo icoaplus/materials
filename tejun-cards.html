@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="たし算・ひき算・わり算の筆算の手順を、はがきサイズのカードで確かめられる印刷教材です。">
+<meta name="description" content="たし算・ひき算・かけ算・わり算の筆算の手順を、はがきサイズのカードで確かめられる印刷教材です。">
 <title>筆算の手順カード（はがきサイズ）</title>
 <style>
   :root{
@@ -107,8 +107,8 @@
 
   <div class="zipbox">
     <h2>まとめてダウンロード</h2>
-    <p>手順カード12件のPDFを、ZIPファイル（約24MB）にまとめて保存できます。iPhone・iPadでは、共有画面から「ファイルに保存」を選んでください。</p>
-    <button id="zipBtn" type="button">12件まとめてダウンロード（ZIP）</button>
+    <p>手順カード13件のPDFを、ZIPファイル（約24MB）にまとめて保存できます。iPhone・iPadでは、共有画面から「ファイルに保存」を選んでください。</p>
+    <button id="zipBtn" type="button">13件まとめてダウンロード（ZIP）</button>
     <p class="zipstatus" id="zipStatus" role="status"></p>
   </div>
 
@@ -196,6 +196,18 @@
     </div>
   </section>
 
+  <section class="sec-mul">
+    <h2>かけ算</h2>
+    <div class="grid">
+      <a class="card" href="tejun-shosu.html?v=1" target="_blank" rel="noopener">
+        <span class="badge">A4横・2ページ</span>
+        <span class="name">小数の筆算</span>
+        <span class="spec">小数点の打ち方の手順です。例は3.2×1.4で、1ページ目は絵なし、2ページ目は猫の絵ありです。</span>
+        <span class="open">開く・保存する</span>
+      </a>
+    </div>
+  </section>
+
   <section class="sec-div">
     <h2>わり算</h2>
     <div class="grid">
@@ -214,6 +226,7 @@
       <li><strong>iPhone・iPadの場合</strong>は、カードを開いて<strong>「PDFを保存・印刷する」</strong>を押してください。共有画面から「ファイルに保存」や「プリント」が選べます。</li>
       <li><strong>たし算の3枚</strong>は、はがきサイズ（横148mm×縦100mm）のページです。はがきサイズの用紙に<strong>横向き・実寸（100%）</strong>で印刷してください。A4用紙に印刷する場合は、拡大・縮小をせず「実際のサイズ（100%）」を選ぶと、はがきサイズのまま印刷できます。</li>
       <li><strong>ひき算の8枚</strong>も、はがきサイズ（横148mm×縦100mm）のページです。はがきサイズの用紙に<strong>横向き・実寸（100%）</strong>で印刷してください。A4用紙に印刷する場合は、拡大・縮小をせず「実際のサイズ（100%）」を選ぶと、はがきサイズのまま印刷できます。</li>
+      <li><strong>かけ算（小数の筆算）</strong>はA4横向き・2ページです。A4用紙に<strong>横向き・実寸（100%）</strong>で印刷してください。1ページ目は絵なし、2ページ目は猫の絵ありで、内容は同じです。</li>
       <li><strong>わり算</strong>は2ページで、1ページの大きさは横約152mm×縦約114mmと、はがきより少し大きめです。実寸（100%）で印刷する場合はA4などの用紙を使ってください。はがきサイズの用紙に印刷する場合は「用紙に合わせる」を選ぶと、少し縮小されて収まります。</li>
     </ul>
   </div>
@@ -234,9 +247,10 @@
     ["tejun-hikizan-junbanni-nashi-22.html?v=3", "ひきざん（順番に・くりさがりなし・2けたと2けた）.pdf"],
     ["tejun-hikizan-junbanni-ari-21.html?v=3", "ひきざん（順番に・くりさがりあり・2けたと1けた）.pdf"],
     ["tejun-hikizan-junbanni-ari-22.html?v=3", "ひきざん（順番に・くりさがりあり・2けたと2けた）.pdf"],
+    ["tejun-shosu.html?v=1", "小数の筆算_手順カード.pdf"],
     ["tejun-warizan.html?v=2", "わりざんの手順.pdf"]
   ];
-  var ZIP_NAME = "筆算の手順カード12件.zip";
+  var ZIP_NAME = "筆算の手順カード13件.zip";
   var btn = document.getElementById("zipBtn");
   var statusEl = document.getElementById("zipStatus");
   var zipFile = null, zipUrl = null;
@@ -309,7 +323,7 @@
   }
   function saveZip() {
     if (isIOS() && zipFile && navigator.canShare && navigator.canShare({files: [zipFile]})) {
-      return navigator.share({files: [zipFile], title: "筆算の手順カード12件"});
+      return navigator.share({files: [zipFile], title: "筆算の手順カード13件"});
     }
     downloadZip();
     return Promise.resolve();
