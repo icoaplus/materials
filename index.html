@@ -385,6 +385,71 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .fav-hint{font-size:11px}
 }
 </style>
+
+<style id="large-text-2026-12-29">
+/* 文字サイズ修正 2026-12-29: ヒーローと「教材を見て、選ぶ」見出しは現行のまま。
+   教科カード・困りごと・教材カード・ボタン類を大きくする。構成は現行どおり。 */
+.page .picker-heading strong{font-size:19px!important}
+.page .picker-all{font-size:15px!important;padding:10px 20px!important;min-height:44px}
+.page .subject-picker .cat{padding:18px!important;min-height:96px!important;gap:8px!important;border-radius:18px!important}
+.page .cat-game{min-height:72px!important;padding:14px 18px!important}
+.page .cat-icon{width:48px!important;height:48px!important;font-size:24px!important;border-radius:15px!important}
+.page .cat-game .cat-icon{width:44px!important;height:44px!important;font-size:22px!important}
+.page .cat strong{font-size:20px!important;line-height:1.4}
+.page .cat small{font-size:calc(15.5px * var(--copy-scale,1))!important;line-height:1.6}
+.page .trouble-heading strong{font-size:19px!important}
+.page .trouble-heading small{font-size:14px!important}
+.page .concern-card{flex:0 0 268px!important;min-height:118px!important;padding:14px!important;gap:12px!important;border-radius:16px!important}
+.page .concern-card img{width:92px!important;height:92px!important}
+.page .concern-card strong{font-size:19.5px!important;line-height:1.45}
+.page .concern-card small{font-size:13px!important;line-height:1.5}
+.page .issue-btn{font-size:15px!important;padding:11px 18px!important;min-height:46px}
+.page .format-filter>span,.page .device-filter>span{font-size:15px!important}
+.page .format-btn,.page .device-btn{font-size:15px!important;padding:11px 20px!important;min-height:46px}
+.page .device-legend{font-size:14.5px!important}
+.page .device-legend .device-badge{font-size:13px!important}
+.page .section-head p{font-size:calc(14.5px * var(--copy-scale,1))!important}
+.page .materials .mat{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:10px!important;padding:10px!important}
+.page .materials .mat h3{font-size:20px!important;line-height:1.45;overflow-wrap:normal!important;word-break:keep-all;text-wrap:balance}
+.page .mat-info p{font-size:calc(16px * var(--copy-scale,1))!important;line-height:1.7!important}
+.page .meta{font-size:calc(13px * var(--copy-scale,1))!important}
+.page .pill{font-size:calc(12.5px * var(--copy-scale,1))!important;padding:5px 10px!important}
+.page .device-badge{font-size:12.5px!important;padding:5px 10px!important}
+.page .mat-bottom{font-size:calc(13.5px * var(--copy-scale,1))!important}
+.page .materials .mat .go{font-size:calc(15.5px * var(--copy-scale,1))!important;padding:11px 14px!important;white-space:nowrap}
+.page .fav-hint{font-size:14.5px!important;padding:12px 16px!important}
+.page .fav-heading strong{font-size:18px!important}
+.page .fav-heading small{font-size:13px!important}
+.page .fav-card{flex-basis:196px!important}
+.page .fav-link span{font-size:15px!important;line-height:1.4}
+.page .lower h2{font-size:19px!important}
+.page .lower p{font-size:calc(14.5px * var(--copy-scale,1))!important}
+.page .lower-links a{font-size:13.5px!important;padding:11px 16px!important}
+@media(max-width:900px){
+ .page .subject-picker .cat{padding:14px!important;min-height:88px!important}
+ .page .cat strong{font-size:18px!important}
+ .page .cat small{font-size:calc(13.5px * var(--copy-scale,1))!important;white-space:nowrap}
+ .page .cat-icon{width:42px!important;height:42px!important;font-size:21px!important}
+}
+@media(max-width:700px){
+ .page .picker-heading strong,.page .trouble-heading strong{font-size:17px!important}
+ .page .subject-picker .cat{padding:14px!important;min-height:84px!important}
+ .page .cat strong{font-size:17px!important}
+ .page .cat small{font-size:calc(13.5px * var(--copy-scale,1))!important}
+ .page .cat-icon{width:42px!important;height:42px!important;font-size:21px!important}
+ .page .concern-card{flex-basis:240px!important;min-height:106px!important}
+ .page .concern-card img{width:80px!important;height:80px!important}
+ .page .concern-card strong{font-size:17.5px!important}
+ .page .issue-btn,.page .format-btn,.page .device-btn{font-size:14px!important;padding:10px 16px!important}
+ .page .materials .mat h3{font-size:19px!important}
+ .page .mat-info p{font-size:calc(14.5px * var(--copy-scale,1))!important}
+ .page .materials .mat .go{font-size:calc(15px * var(--copy-scale,1))!important}
+ .page .fav-card{flex-basis:172px!important}
+ .page .fav-link span{font-size:14px!important}
+ .page .subject-picker .quick-cats{grid-template-columns:1fr!important}
+ .page .subject-picker .cat{flex-direction:row!important;align-items:center!important;min-height:72px!important}
+}
+</style>
 </head>
 <body>
 <main class="page view-C" data-view="C" data-audience="adult" data-text-size="large">
