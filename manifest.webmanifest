@@ -1,0 +1,23 @@
+{
+  "name": "いこあプラス",
+  "short_name": "いこあプラス",
+  "start_url": "/materials/",
+  "scope": "/materials/",
+  "display": "browser",
+  "background_color": "#fffdf7",
+  "theme_color": "#087f83",
+  "icons": [
+    {
+      "src": "https://icoaplus-hp-icon.icoaplus-matsuyama.workers.dev/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://icoaplus-hp-icon.icoaplus-matsuyama.workers.dev/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
